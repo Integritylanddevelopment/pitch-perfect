@@ -7,6 +7,32 @@ export interface Slide {
   content: SlideContent;
 }
 
+export interface DeckTemplate {
+  id: string;
+  name: string;
+  description: string;
+  slideStructure: string[];
+  icon: string;
+  color: string;
+}
+
+export interface ContextTag {
+  id: string;
+  tag: string;
+  source: string; // which slide/question generated this
+  relevantSlides: number[];
+  examples: string[];
+}
+
+export interface InvestorQuestion {
+  id: string;
+  question: string;
+  slide: number;
+  aiResponse: string;
+  contextTags: string[];
+  timestamp: Date;
+}
+
 export interface SlideContent {
   type: 'problem' | 'solution' | 'market' | 'business' | 'competition' | 'financials' | 'team' | 'investment';
   elements: ContentElement[];

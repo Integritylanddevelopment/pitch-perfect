@@ -1,4 +1,6 @@
 import { usePitchDeck } from "@/hooks/use-pitch-deck";
+import { SlideQASection } from "@/components/slide-qa-section";
+import { getTemplateSlides } from "@/data/deck-templates";
 
 interface SlideContentType {
   title: string;
@@ -153,8 +155,13 @@ const slideContents: Record<number, SlideContentType> = {
 };
 
 export function SlideContent() {
-  const { currentSlide } = usePitchDeck();
+  const { currentSlide, session } = usePitchDeck();
   const content = slideContents[currentSlide as keyof typeof slideContents];
+  
+  // Get current slide title from template
+  const deckTemplate = (session as any)?.deckTemplate || 'problem_solution';
+  const templateSlides = getTemplateSlides(deckTemplate);
+  const currentSlideTitle = templateSlides[currentSlide - 1] || content?.title || `Slide ${currentSlide}`;
 
   if (!content) {
     return (
@@ -362,6 +369,12 @@ export function SlideContent() {
               </div>
             </div>
           )}
+
+          {/* Interactive Q&A Section */}
+          <SlideQASection 
+            slideNumber={currentSlide}
+            slideTitle={currentSlideTitle}
+          />
         </div>
       </div>
     </div>
