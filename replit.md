@@ -1,8 +1,8 @@
 # Overview
 
-This is a **TechVenture AI Pitch Deck** application - an interactive presentation platform that combines a React frontend with an Express.js backend to deliver an AI-powered investor presentation experience. The application features a structured 8-slide pitch deck with integrated ROI calculation tools and AI-powered Q&A capabilities for investor interactions.
+This is a **TechVenture AI Pitch Deck** application - an AI-powered, contextual presentation platform that combines a React frontend with an Express.js backend to deliver truly intelligent investor presentations. The application features multiple pitch deck templates, interactive Q&A sections after every slide, and AI responses that create persistent context tags throughout the entire presentation.
 
-The project serves as a comprehensive investment presentation for TechVenture AI, targeting the AI automation solutions market with features designed to engage potential investors through interactive elements and data-driven insights.
+The project serves as a white-label template for investment presentations, allowing presenters to choose from 4 different pitch deck styles (Problem-Solution, Product-Demo, Market-First, Traction-Driven) with AI that adapts the entire deck based on investor questions and interests. Features include export functionality that creates fixed decks with all Q&A responses embedded.
 
 # User Preferences
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { cn } from "@/lib/utils";
 import { usePitchDeck } from "@/hooks/use-pitch-deck";
 import { DeckTemplateSelector } from "@/components/deck-template-selector";
+import { ExportDeckModal } from "@/components/export-deck-modal";
 import { DECK_TEMPLATES, getTemplateSlides } from "@/data/deck-templates";
 
 const getSlideIcon = (slideName: string): string => {
@@ -42,6 +43,7 @@ const getSlideIcon = (slideName: string): string => {
 export function SlideNavigation() {
   const { currentSlide, navigateToSlide, toggleCalculator, session } = usePitchDeck();
   const [showTemplateSelector, setShowTemplateSelector] = useState(false);
+  const [showExportModal, setShowExportModal] = useState(false);
   
   const deckTemplate = (session as any)?.deckTemplate || 'problem_solution';
   const templateData = DECK_TEMPLATES.find(t => t.id === deckTemplate) || DECK_TEMPLATES[0];
@@ -67,7 +69,7 @@ export function SlideNavigation() {
         <div className="p-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
           <button
             onClick={() => setShowTemplateSelector(true)}
-            className="w-full p-3 bg-white border border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-colors duration-200 group"
+            className="w-full p-4 bg-white border-2 border-gray-300 rounded-xl hover:border-blue-400 hover:bg-blue-50 transition-all duration-200 group shadow-sm hover:shadow-md transform hover:scale-[1.02]"
             data-testid="button-change-template"
           >
             <div className="flex items-center justify-between">
@@ -146,21 +148,31 @@ export function SlideNavigation() {
         </div>
 
         {/* Presentation Controls */}
-        <div className="p-4 border-t border-gray-200">
-          <div className="flex items-center justify-between space-x-2">
+        <div className="p-4 border-t border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+          <div className="flex flex-col space-y-3">
             <button 
-              className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm font-medium"
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-4 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-200 text-sm font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center"
               data-testid="button-start-presentation"
             >
-              <i className="fas fa-play mr-2"></i>Start
+              <i className="fas fa-play mr-3 text-lg"></i>
+              Start Presentation Mode
             </button>
-            <button 
-              className="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors duration-200 text-sm font-medium"
-              onClick={toggleCalculator}
-              data-testid="button-toggle-calculator"
-            >
-              <i className="fas fa-download mr-2"></i>Export
-            </button>
+            <div className="flex space-x-2">
+              <button 
+                className="flex-1 bg-white border-2 border-green-300 text-green-700 py-2 px-3 rounded-lg hover:bg-green-50 hover:border-green-400 transition-all duration-200 text-xs font-medium shadow-sm hover:shadow-md transform hover:scale-105"
+                onClick={toggleCalculator}
+                data-testid="button-toggle-calculator"
+              >
+                <i className="fas fa-calculator mr-2"></i>ROI Tool
+              </button>
+              <button 
+                className="flex-1 bg-white border-2 border-purple-300 text-purple-700 py-2 px-3 rounded-lg hover:bg-purple-50 hover:border-purple-400 transition-all duration-200 text-xs font-medium shadow-sm hover:shadow-md transform hover:scale-105"
+                onClick={() => setShowExportModal(true)}
+                data-testid="button-export-deck"
+              >
+                <i className="fas fa-download mr-2"></i>Export
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -171,6 +183,12 @@ export function SlideNavigation() {
         onTemplateSelect={handleTemplateChange}
         onClose={() => setShowTemplateSelector(false)}
         isOpen={showTemplateSelector}
+      />
+
+      {/* Export Deck Modal */}
+      <ExportDeckModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
       />
     </>
   );
