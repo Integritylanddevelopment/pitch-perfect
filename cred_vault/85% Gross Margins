@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>85% Gross Margins</title>
+    <style>
+        .modal {
+            display: block;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #1a1f36;
+            margin: 5% auto;
+            padding: 40px;
+            border: 1px solid #2d3748;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 700px;
+            color: #e3e8ee;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #68768a;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #64b5f6;
+        }
+
+        h3 {
+            color: #64b5f6;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #e3e8ee;
+        }
+
+        ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #e3e8ee;
+        }
+
+        .highlight {
+            background: rgba(100, 181, 246, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #64b5f6;
+        }
+
+        .highlight h4 {
+            color: #64b5f6;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        strong {
+            color: #81d4fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>85% Gross Margins: Simple Product, Big Market</h3>
+            
+            <div class="highlight">
+                <h4>Why Our Margins are So High:</h4>
+                <ul>
+                    <li><strong>Simple Architecture:</strong> Secure database + API + mobile app</li>
+                    <li><strong>Low Server Costs:</strong> Encrypted storage is cheap, ~$1 per user per year</li>
+                    <li><strong>No Complex Infrastructure:</strong> Not building AWS-scale systems</li>
+                    <li><strong>Focused Market:</strong> One problem, one solution, high willingness to pay</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h4>Cost Breakdown per $7 Customer:</h4>
+                <ul>
+                    <li><strong>Server & Storage:</strong> $0.50/month</li>
+                    <li><strong>Support & Operations:</strong> $0.50/month</li>
+                    <li><strong>Payment Processing:</strong> $0.25/month</li>
+                    <li><strong>Gross Profit:</strong> $5.75/month (82% margin)</li>
+                </ul>
+            </div>
+            
+            <p><strong>Growing Market:</strong> Big market (25M+ developers) with specific pain point means we can charge premium prices for a focused solution.</p>
+        </div>
+    </div>
+</body>
+</html>

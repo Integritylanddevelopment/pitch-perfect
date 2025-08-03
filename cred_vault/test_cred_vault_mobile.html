@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cred-Vault Mobile Tests</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            background: #f8f9fa;
+        }
+        .test-passed {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .test-failed {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .test-result {
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .passed {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        .failed {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        #test-summary {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .mobile-preview {
+            width: 375px;
+            height: 667px;
+            border: 2px solid #333;
+            border-radius: 25px;
+            overflow: hidden;
+            margin: 20px auto;
+            position: relative;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Cred-Vault Mobile Investor Deck - Test Suite</h1>
+        
+        <div class="mobile-preview">
+            <iframe id="mobile-frame" src="cred_vault_mobile.html"></iframe>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <button onclick="runAllTests()">Run All Tests</button>
+            <button onclick="runDOMTests()">DOM Tests</button>
+            <button onclick="runStyleTests()">Style Tests</button>
+            <button onclick="runInteractiveTests()">Interactive Tests</button>
+            <button onclick="runMobileTests()">Mobile Tests</button>
+        </div>
+
+        <div id="test-summary"></div>
+        <div id="test-results"></div>
+    </div>
+
+    <script>
+        let testResults = [];
+        let totalTests = 0;
+        let passedTests = 0;
+
+        function addTest(name, passed, details = '') {
+            totalTests++;
+            if (passed) passedTests++;
+            
+            testResults.push({
+                name,
+                passed,
+                details
+            });
+        }
+
+        function displayResults() {
+            const summary = document.getElementById('test-summary');
+            const results = document.getElementById('test-results');
+            
+            const passRate = ((passedTests / totalTests) * 100).toFixed(1);
+            summary.innerHTML = `
+                <div style="background: ${passedTests === totalTests ? '#d4edda' : '#fff3cd'}; color: ${passedTests === totalTests ? '#155724' : '#856404'};">
+                    Tests: ${passedTests}/${totalTests} passed (${passRate}%)
+                </div>
+            `;
+            
+            results.innerHTML = testResults.map(test => `
+                <div class="test-result ${test.passed ? 'passed' : 'failed'}">
+                    <span class="${test.passed ? 'test-passed' : 'test-failed'}">
+                        ${test.passed ? '✓' : '✗'} ${test.name}
+                    </span>
+                    ${test.details ? `<div style="font-size: 0.9em; margin-top: 5px;">${test.details}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function clearResults() {
+            testResults = [];
+            totalTests = 0;
+            passedTests = 0;
+            document.getElementById('test-results').innerHTML = '';
+            document.getElementById('test-summary').innerHTML = '';
+        }
+
+        function runDOMTests() {
+            const iframe = document.getElementById('mobile-frame');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Test slide structure
+            const slides = doc.querySelectorAll('.slide');
+            addTest('Has 10 slides', slides.length === 10, `Found ${slides.length} slides`);
+            
+            // Test hero section
+            const heroSection = doc.querySelector('.hero-section');
+            addTest('Hero section exists', !!heroSection);
+            
+            const mainTitle = doc.querySelector('h1');
+            addTest('Main title is "Cred-Vault"', mainTitle && mainTitle.textContent.includes('Cred-Vault'));
+            
+            // Test stat cards
+            const statCards = doc.querySelectorAll('.stat-card');
+            addTest('Has multiple stat cards', statCards.length >= 3, `Found ${statCards.length} stat cards`);
+            
+            // Test problem cards
+            const problemCards = doc.querySelectorAll('.problem-card');
+            addTest('Has problem cards', problemCards.length >= 3, `Found ${problemCards.length} problem cards`);
+            
+            // Test competitive table
+            const compTable = doc.querySelector('.competitive-table');
+            addTest('Competitive table exists', !!compTable);
+            
+            // Test timeline
+            const timeline = doc.querySelector('.timeline');
+            addTest('Timeline exists', !!timeline);
+            
+            const timelineItems = doc.querySelectorAll('.timeline-item');
+            addTest('Has timeline items', timelineItems.length >= 4, `Found ${timelineItems.length} timeline items`);
+            
+            // Test team grid
+            const teamGrid = doc.querySelector('.team-grid');
+            addTest('Team grid exists', !!teamGrid);
+            
+            const teamMembers = doc.querySelectorAll('.team-member');
+            addTest('Has team members', teamMembers.length >= 4, `Found ${teamMembers.length} team members`);
+            
+            // Test CTA section
+            const ctaSection = doc.querySelector('.cta-section');
+            addTest('CTA section exists', !!ctaSection);
+            
+            // Test modals
+            const modals = doc.querySelectorAll('.modal');
+            addTest('Has modal elements', modals.length >= 3, `Found ${modals.length} modals`);
+            
+            displayResults();
+        }
+
+        function runStyleTests() {
+            const iframe = document.getElementById('mobile-frame');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Test mobile viewport
+            const viewport = doc.querySelector('meta[name="viewport"]');
+            addTest('Mobile viewport meta tag exists', !!viewport);
+            addTest('Viewport includes mobile settings', 
+                viewport && viewport.content.includes('width=device-width'));
+            
+            // Test responsive grid
+            const statsGrid = doc.querySelector('.stats-grid');
+            if (statsGrid) {
+                const gridStyle = window.getComputedStyle ? 
+                    iframe.contentWindow.getComputedStyle(statsGrid) : null;
+                addTest('Stats grid uses CSS Grid', 
+                    gridStyle && gridStyle.display === 'grid');
+            }
+            
+            // Test mobile-specific styles
+            const body = doc.body;
+            if (body) {
+                const bodyStyle = iframe.contentWindow.getComputedStyle(body);
+                addTest('Dark theme background', 
+                    bodyStyle.backgroundColor.includes('10, 14, 39') || 
+                    bodyStyle.backgroundColor.includes('#0a0e27'));
+                addTest('Hidden horizontal overflow', 
+                    bodyStyle.overflowX === 'hidden');
+            }
+            
+            // Test button touch targets
+            const statCards = doc.querySelectorAll('.stat-card');
+            if (statCards.length > 0) {
+                const cardStyle = iframe.contentWindow.getComputedStyle(statCards[0]);
+                const minHeight = parseInt(cardStyle.minHeight);
+                addTest('Touch targets meet minimum size', minHeight >= 44, 
+                    `Min height: ${minHeight}px (should be ≥44px)`);
+            }
+            
+            // Test font sizes for mobile
+            const h1 = doc.querySelector('h1');
+            if (h1) {
+                const h1Style = iframe.contentWindow.getComputedStyle(h1);
+                const fontSize = parseFloat(h1Style.fontSize);
+                addTest('H1 font size appropriate for mobile', fontSize >= 24 && fontSize <= 48,
+                    `H1 font size: ${fontSize}px`);
+            }
+            
+            // Test responsive layout
+            addTest('Uses mobile-first responsive design', 
+                doc.head.innerHTML.includes('@media (max-width: 480px)'));
+            
+            displayResults();
+        }
+
+        function runInteractiveTests() {
+            const iframe = document.getElementById('mobile-frame');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Test modal functionality
+            const modalTriggers = doc.querySelectorAll('[onclick*="openModal"]');
+            addTest('Has modal triggers', modalTriggers.length > 0, 
+                `Found ${modalTriggers.length} modal triggers`);
+            
+            // Test close buttons
+            const closeButtons = doc.querySelectorAll('.close');
+            addTest('Has modal close buttons', closeButtons.length > 0,
+                `Found ${closeButtons.length} close buttons`);
+            
+            // Test click handlers
+            const hasOpenModal = doc.head.innerHTML.includes('function openModal') || 
+                               doc.body.innerHTML.includes('function openModal');
+            addTest('Modal JavaScript functions exist', hasOpenModal);
+            
+            // Test touch-friendly elements
+            const touchElements = doc.querySelectorAll('.stat-card, .market-visual, .feature-item');
+            addTest('Has touch-friendly interactive elements', touchElements.length > 0,
+                `Found ${touchElements.length} touch elements`);
+            
+            // Test CSS transitions
+            const transitionElements = doc.querySelectorAll('.stat-card');
+            if (transitionElements.length > 0) {
+                const style = iframe.contentWindow.getComputedStyle(transitionElements[0]);
+                addTest('Elements have touch feedback transitions', 
+                    style.transition && style.transition.includes('transform'));
+            }
+            
+            // Test active states for mobile
+            const hasActiveStates = doc.head.innerHTML.includes(':active');
+            addTest('Has mobile active states', hasActiveStates);
+            
+            // Test smooth scrolling
+            const html = doc.documentElement;
+            if (html) {
+                const htmlStyle = iframe.contentWindow.getComputedStyle(html);
+                addTest('Smooth scrolling enabled', 
+                    htmlStyle.scrollBehavior === 'smooth');
+            }
+            
+            displayResults();
+        }
+
+        function runMobileTests() {
+            const iframe = document.getElementById('mobile-frame');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Test mobile-specific meta tags
+            const userScalable = doc.querySelector('meta[name="viewport"]');
+            addTest('Prevents unwanted zoom', 
+                userScalable && userScalable.content.includes('user-scalable=no'));
+            
+            // Test mobile icons and visual elements
+            const heroIcon = doc.querySelector('.hero-simple-icon');
+            addTest('Mobile-optimized hero icon exists', !!heroIcon);
+            
+            // Test mobile demo section
+            const mobileDemo = doc.querySelector('.mobile-demo');
+            addTest('Mobile demo visualization exists', !!mobileDemo);
+            
+            // Test CLI vs Mobile comparison
+            const cliDemo = doc.querySelector('.cli-demo');
+            addTest('CLI comparison demo exists', !!cliDemo);
+            
+            // Test touch highlight prevention
+            const hasTouchHighlight = doc.head.innerHTML.includes('-webkit-tap-highlight-color');
+            addTest('Touch highlight colors defined', hasTouchHighlight);
+            
+            // Test mobile-specific animations
+            const hasAnimations = doc.head.innerHTML.includes('@keyframes');
+            addTest('Has mobile-friendly animations', hasAnimations);
+            
+            // Test responsive typography
+            const hasResponsiveFonts = doc.head.innerHTML.includes('font-size: 2rem') && 
+                                     doc.head.innerHTML.includes('font-size: 1.5rem');
+            addTest('Responsive typography scaling', hasResponsiveFonts);
+            
+            // Test grid responsiveness
+            const hasResponsiveGrid = doc.head.innerHTML.includes('grid-template-columns: 1fr');
+            addTest('Mobile-first grid layout', hasResponsiveGrid);
+            
+            // Test mobile navigation/scrolling
+            const hasOverflowHidden = doc.head.innerHTML.includes('overflow-x: hidden');
+            addTest('Prevents horizontal scroll', hasOverflowHidden);
+            
+            // Test mobile performance optimizations
+            const hasWillChange = doc.head.innerHTML.includes('will-change');
+            addTest('Performance optimizations present', hasWillChange);
+            
+            displayResults();
+        }
+
+        function runContentTests() {
+            const iframe = document.getElementById('mobile-frame');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Test key metrics
+            const marketSizeStat = Array.from(doc.querySelectorAll('.stat-number'))
+                .find(el => el.textContent.includes('$1.5B'));
+            addTest('Market size metric present', !!marketSizeStat);
+            
+            const replitUsersStat = Array.from(doc.querySelectorAll('.stat-number'))
+                .find(el => el.textContent.includes('25M'));
+            addTest('Replit users metric present', !!replitUsersStat);
+            
+            // Test revenue projections
+            const year1Revenue = Array.from(doc.querySelectorAll('.stat-number'))
+                .find(el => el.textContent.includes('$840K'));
+            addTest('Year 1 revenue projection present', !!year1Revenue);
+            
+            // Test investment ask
+            const investmentAsk = doc.querySelector('.cta-amount');
+            addTest('Investment amount displayed', 
+                investmentAsk && investmentAsk.textContent.includes('20%'));
+            
+            // Test problem statements
+            const problemCards = doc.querySelectorAll('.problem-card h3');
+            const hasAPIKeyProblem = Array.from(problemCards)
+                .some(el => el.textContent.includes('API Key'));
+            addTest('API Key problem identified', hasAPIKeyProblem);
+            
+            displayResults();
+        }
+
+        function runAllTests() {
+            clearResults();
+            
+            setTimeout(() => {
+                runDOMTests();
+                setTimeout(() => {
+                    runStyleTests();
+                    setTimeout(() => {
+                        runInteractiveTests();
+                        setTimeout(() => {
+                            runMobileTests();
+                            setTimeout(() => {
+                                runContentTests();
+                            }, 500);
+                        }, 500);
+                    }, 500);
+                }, 500);
+            }, 1000); // Wait for iframe to load
+        }
+
+        // Auto-run tests when page loads
+        window.addEventListener('load', () => {
+            setTimeout(runAllTests, 2000);
+        });
+
+        // Test iframe loading
+        document.getElementById('mobile-frame').addEventListener('load', () => {
+            addTest('Mobile deck loads successfully', true);
+            displayResults();
+        });
+
+        // Handle iframe errors
+        document.getElementById('mobile-frame').addEventListener('error', () => {
+            addTest('Mobile deck loads successfully', false, 'Failed to load cred_vault_mobile.html');
+            displayResults();
+        });
+    </script>
+</body>
+</html>

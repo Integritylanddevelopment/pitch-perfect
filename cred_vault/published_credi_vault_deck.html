@@ -1,0 +1,4298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Cred-Vault Investor Deck - Responsive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.4;
+            background: #0a0e27;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Desktop Layout */
+        .deck-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: #1a1f36;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            position: relative;
+            border: 1px solid #2d3748;
+            color: #e3e8ee;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 50%, #1a202c 100%);
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Desktop: Two-column layout for content slides */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        /* Desktop: Larger text sizes */
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: #e3e8ee;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, 
+                #86efac 0%, 
+                #34d399 25%, 
+                #10b981 50%, 
+                #34d399 75%, 
+                #86efac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            text-transform: uppercase;
+            line-height: 1.1;
+            text-shadow: 
+                0 0 20px rgba(134, 239, 172, 0.8),
+                0 0 40px rgba(134, 239, 172, 0.6),
+                0 0 60px rgba(134, 239, 172, 0.4);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #e3e8ee;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(100, 181, 246, 0.6);
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #64b5f6;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Investment title styling */
+        .investment-title {
+            font-size: 4rem;
+            color: #ffffff !important;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, 
+                #86efac 0%, 
+                #34d399 25%, 
+                #10b981 50%, 
+                #34d399 75%, 
+                #86efac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            text-transform: uppercase;
+            line-height: 1.1;
+            text-shadow: 
+                0 0 20px rgba(134, 239, 172, 0.8),
+                0 0 40px rgba(134, 239, 172, 0.6),
+                0 0 60px rgba(134, 239, 172, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero section desktop styling */
+        .hero-section {
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .hero-line-1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-line-2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        /* Desktop stat cards */
+        .stat-card {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #64b5f6;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #64b5f6;
+            font-weight: 600;
+            font-size: 1.2rem;
+            line-height: 1.2;
+        }
+
+        /* Desktop comparison layout */
+        .comparison-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .cli-demo, .mobile-demo {
+            background: #000;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cli-demo {
+            border: 1px solid #ff0000;
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            box-shadow: 
+                0 0 10px rgba(220, 38, 38, 0.2),
+                0 0 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .mobile-demo {
+            border: 1px solid #86efac;
+            color: #86efac;
+            box-shadow: 0 0 10px rgba(134, 239, 172, 0.2);
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            background: rgba(22, 101, 52, 0.2);
+        }
+
+        /* Desktop problem/solution grids */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .problem-card {
+            background: rgba(139, 69, 19, 0.2);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            color: #e3e8ee;
+            box-shadow: 
+                0 0 10px rgba(220, 38, 38, 0.2),
+                0 0 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .solution-card {
+            background: rgba(22, 101, 52, 0.3);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            border-radius: 12px;
+            padding: 25px;
+            color: #e3e8ee;
+            box-shadow: 
+                0 0 7px rgba(134, 239, 172, 0.2),
+                0 0 15px rgba(134, 239, 172, 0.15);
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 12px rgba(134, 239, 172, 0.3),
+                0 0 25px rgba(134, 239, 172, 0.25);
+        }
+
+        /* Desktop timeline */
+        .timeline {
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .timeline-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .timeline-marker {
+            width: 50px;
+            height: 50px;
+            background: #64b5f6;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            color: #e3e8ee;
+        }
+
+        /* Desktop team grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 25px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #64b5f6, #4a90e2);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        /* Desktop feature list */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 
+                0 0 20px rgba(100, 181, 246, 0.4),
+                0 8px 25px rgba(100, 181, 246, 0.2);
+        }
+
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            background: #2d3748;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Desktop market visual */
+        .market-visual {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 50%, #1a202c 100%);
+            border-radius: 15px;
+            padding: 40px;
+            color: #e3e8ee;
+            text-align: center;
+            margin: 30px 0;
+            border: 1px solid #2d3748;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .market-visual:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.5),
+                0 10px 30px rgba(100, 181, 246, 0.2);
+        }
+
+        .market-size {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #64b5f6;
+        }
+
+        /* Investment cards desktop */
+        .seed-round-card {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .seed-round-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+        }
+
+        .use-of-funds-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px; 
+            text-align: center;
+            color: #64b5f6;
+            font-weight: 600;
+        }
+
+        /* CTA section desktop */
+        .cta-section {
+            background: rgba(45, 55, 72, 0.3);
+            color: #e3e8ee;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+
+        .cta-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 20px 0;
+            color: #64b5f6;
+        }
+
+        .roi-highlight {
+            background: rgba(45, 55, 72, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+
+        /* Buttons desktop */
+        .invest-button, .disclaimer-button {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .invest-button:hover, .disclaimer-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+        }
+
+        .invest-text, .disclaimer-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #64b5f6;
+            display: block;
+        }
+
+        /* Disclaimer button states */
+        .disclaimer-btn {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: none;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            color: #64b5f6;
+            font-weight: 600;
+            font-size: 0.9rem;
+            width: 120px;
+            height: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .disclaimer-btn.enlarged {
+            width: 200px;
+            height: 60px;
+            font-size: 1.1rem;
+            background: rgba(220, 38, 38, 0.2);
+            border: 2px solid rgba(220, 38, 38, 0.6);
+            color: #fca5a5;
+            animation: disclaimerPulse 2s ease-in-out infinite;
+            box-shadow: 
+                0 0 20px rgba(220, 38, 38, 0.4),
+                0 8px 25px rgba(220, 38, 38, 0.3);
+        }
+
+        .disclaimer-btn.clicked {
+            background: rgba(34, 197, 94, 0.2);
+            border: 2px solid rgba(34, 197, 94, 0.6);
+            color: #86efac;
+            animation: none;
+            width: 200px;
+            height: 60px;
+            font-size: 1.1rem;
+        }
+
+        .disclaimer-btn.clicked::after {
+            content: ' ✓';
+            color: #86efac;
+        }
+
+        @keyframes disclaimerPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 0 20px rgba(220, 38, 38, 0.4),
+                    0 8px 25px rgba(220, 38, 38, 0.3);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 
+                    0 0 30px rgba(220, 38, 38, 0.6),
+                    0 12px 35px rgba(220, 38, 38, 0.4);
+            }
+        }
+
+        /* Hero animation - scaled for desktop */
+        .hero-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-main-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #0f1a35, #0a1428);
+            border-radius: 50px;
+            border: 4px solid #64b5f6;
+            box-shadow: 
+                0 0 30px rgba(100, 181, 246, 0.4),
+                inset 0 0 20px rgba(100, 181, 246, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: heroMainPulse 4s ease-in-out infinite;
+        }
+
+        .hero-inner-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #1a2850, #0f1a35);
+            border-radius: 30px;
+            border: 3px solid rgba(100, 181, 246, 0.8);
+            box-shadow: 
+                0 0 20px rgba(100, 181, 246, 0.3),
+                inset 0 0 15px rgba(100, 181, 246, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-central-dial {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #0f1a35, #0a1428);
+            border-radius: 50%;
+            border: 2px solid #64b5f6;
+            box-shadow: 
+                0 0 15px rgba(100, 181, 246, 0.4),
+                inset 0 0 10px rgba(100, 181, 246, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-dial-center {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #64b5f6, #4a90e2);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(100, 181, 246, 0.8);
+            animation: dialGlow 2s ease-in-out infinite;
+        }
+
+        .hero-outer-ring {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 3px solid rgba(100, 181, 246, 0.5);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: ringRotate 20s linear infinite;
+        }
+
+        /* Floating elements - scaled for desktop */
+        .hero-floating-element {
+            position: absolute;
+            color: #64b5f6;
+            animation: floatingBob 3s ease-in-out infinite;
+        }
+
+        .hero-key {
+            width: 18px;
+            height: 18px;
+            background: #64b5f6;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .hero-key::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 6px;
+            width: 9px;
+            height: 6px;
+            background: #64b5f6;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .hero-diamond {
+            width: 15px;
+            height: 15px;
+            background: #64b5f6;
+            border-radius: 3px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-diamond::after {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: #0f1a35;
+            border-radius: 50%;
+        }
+
+        .hero-dot {
+            width: 6px;
+            height: 6px;
+            background: #64b5f6;
+            border-radius: 50%;
+        }
+
+        .hero-dot-large {
+            width: 12px;
+            height: 12px;
+            background: #64b5f6;
+            border-radius: 50%;
+        }
+
+        /* Desktop positioning for floating elements */
+        .hero-element-1 { top: 50px; left: 100px; }
+        .hero-element-2 { top: 40px; left: 180px; }
+        .hero-element-3 { top: 60px; right: 80px; }
+        .hero-element-4 { top: 120px; right: 50px; }
+        .hero-element-5 { bottom: 120px; right: 60px; }
+        .hero-element-6 { bottom: 50px; right: 140px; }
+        .hero-element-7 { bottom: 40px; left: 160px; }
+        .hero-element-8 { bottom: 100px; left: 90px; }
+        .hero-element-9 { top: 180px; left: 50px; }
+        .hero-element-10 { top: 220px; right: 40px; }
+
+        .hero-particle {
+            width: 3px;
+            height: 3px;
+            background: #64b5f6;
+            border-radius: 50%;
+            position: absolute;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        .hero-particle-1 { top: 120px; left: 140px; animation-delay: 0s; }
+        .hero-particle-2 { top: 140px; right: 120px; animation-delay: 0.5s; }
+        .hero-particle-3 { bottom: 160px; left: 120px; animation-delay: 1s; }
+        .hero-particle-4 { bottom: 140px; right: 140px; animation-delay: 1.5s; }
+        .hero-particle-5 { top: 160px; left: 300px; animation-delay: 2s; }
+        .hero-particle-6 { bottom: 180px; right: 160px; animation-delay: 2.5s; }
+
+        /* Background animations */
+        @keyframes heroMainPulse {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(100, 181, 246, 0.4), inset 0 0 20px rgba(100, 181, 246, 0.1);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(100, 181, 246, 0.6), inset 0 0 30px rgba(100, 181, 246, 0.2);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes dialGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(100, 181, 246, 0.8); }
+            50% { box-shadow: 0 0 20px rgba(100, 181, 246, 1); }
+        }
+
+        @keyframes ringRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes floatingBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { opacity: 0.3; transform: translateY(0px); }
+            50% { opacity: 0.8; transform: translateY(-8px); }
+        }
+
+        /* Slide background hero for desktop */
+        .slide-with-hero-bg {
+            position: relative;
+        }
+
+        .slide-with-hero-bg .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.2;
+            overflow: hidden;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-with-hero-bg .stats-grid {
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide-with-hero-bg h2 {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Green phone for desktop */
+        .green-phone-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mobile-device {
+            position: relative;
+            width: 180px;
+            height: 300px;
+            background: linear-gradient(145deg, #1a202c, #2d3748, #1a202c);
+            border-radius: 30px;
+            border: 3px solid #86efac;
+            box-shadow: 
+                0 10px 30px rgba(134, 239, 172, 0.5),
+                0 0 40px rgba(134, 239, 172, 0.4),
+                0 0 60px rgba(134, 239, 172, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.1),
+                inset 0 0 15px rgba(134, 239, 172, 0.1);
+            animation: deviceGlow 4s ease-in-out infinite;
+        }
+
+        .device-speaker {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 4px;
+            background: #86efac;
+            border-radius: 3px;
+            box-shadow: 0 0 6px rgba(134, 239, 172, 0.6);
+        }
+
+        .device-screen {
+            position: absolute;
+            top: 25px;
+            left: 12px;
+            right: 12px;
+            bottom: 25px;
+            background: linear-gradient(135deg, #0a0f1c, #1a202c);
+            border-radius: 20px;
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            overflow: hidden;
+        }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 3px;
+            background: #86efac;
+            border-radius: 3px;
+            animation: indicatorPulse 3s ease-in-out infinite;
+        }
+
+        /* Security elements scaled for desktop */
+        .security-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+        }
+
+        .vault-shield {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 52px;
+            background: linear-gradient(135deg, #86efac, #34d399, #10b981);
+            clip-path: polygon(50% 0%, 80% 20%, 80% 80%, 50% 100%, 20% 80%, 20% 20%);
+            animation: shieldPulse 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(134, 239, 172, 0.7);
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #1a202c;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .app-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 105px;
+            height: 105px;
+        }
+
+        .platform-icon {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(134, 239, 172, 0.2);
+            border: 1px solid #86efac;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #86efac;
+            box-shadow: 0 0 10px rgba(134, 239, 172, 0.5);
+            animation: iconGlow 2s ease-in-out infinite;
+        }
+
+        /* Orbit animations for desktop */
+        .icon-ai {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbit1 12s linear infinite;
+        }
+
+        .icon-github {
+            top: 22%;
+            right: 0;
+            animation: orbit2 14s linear infinite;
+        }
+
+        .icon-replit {
+            bottom: 22%;
+            right: 0;
+            animation: orbit3 16s linear infinite;
+        }
+
+        .icon-vercel {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbit4 18s linear infinite;
+        }
+
+        .icon-claude {
+            bottom: 22%;
+            left: 0;
+            animation: orbit5 10s linear infinite;
+        }
+
+        .icon-api {
+            top: 22%;
+            left: 0;
+            animation: orbit6 15s linear infinite;
+        }
+
+        .security-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            border-radius: 50%;
+            animation: ringExpand 5s ease-in-out infinite;
+        }
+
+        .ring-inner {
+            width: 98px;
+            height: 98px;
+            animation-delay: 0s;
+        }
+
+        .ring-middle {
+            width: 120px;
+            height: 120px;
+            animation-delay: 1s;
+        }
+
+        .ring-outer {
+            width: 142px;
+            height: 142px;
+            animation-delay: 2s;
+        }
+
+        .connection-beam {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #86efac, transparent);
+            animation: beamPulse 4s ease-in-out infinite;
+        }
+
+        .beam-1 {
+            top: 30%;
+            left: 30%;
+            width: 40%;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+
+        .beam-2 {
+            top: 30%;
+            right: 30%;
+            width: 40%;
+            transform: rotate(-45deg);
+            animation-delay: 1s;
+        }
+
+        .beam-3 {
+            bottom: 30%;
+            left: 30%;
+            width: 40%;
+            transform: rotate(-45deg);
+            animation-delay: 2s;
+        }
+
+        .beam-4 {
+            bottom: 30%;
+            right: 30%;
+            width: 40%;
+            transform: rotate(45deg);
+            animation-delay: 3s;
+        }
+
+        /* Device animations */
+        @keyframes deviceGlow {
+            0%, 100% {
+                border-color: #86efac;
+                box-shadow: 
+                    0 8px 25px rgba(134, 239, 172, 0.3),
+                    0 0 40px rgba(134, 239, 172, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                border-color: #34d399;
+                box-shadow: 
+                    0 12px 35px rgba(134, 239, 172, 0.5),
+                    0 0 60px rgba(134, 239, 172, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        @keyframes shieldPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 20px rgba(134, 239, 172, 0.7);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                box-shadow: 0 0 30px rgba(134, 239, 172, 0.9);
+            }
+        }
+
+        @keyframes iconGlow {
+            0%, 100% {
+                border-color: #86efac;
+                box-shadow: 0 0 10px rgba(134, 239, 172, 0.5);
+                transform: scale(1);
+            }
+            50% {
+                border-color: #34d399;
+                box-shadow: 0 0 20px rgba(134, 239, 172, 0.8);
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes indicatorPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes ringExpand {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.1;
+            }
+        }
+
+        @keyframes beamPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes orbit1 {
+            from { transform: translateX(-50%) rotate(0deg) translateX(45px) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg) translateX(45px) rotate(-360deg); }
+        }
+
+        @keyframes orbit2 {
+            from { transform: rotate(60deg) translateX(45px) rotate(-60deg); }
+            to { transform: rotate(420deg) translateX(45px) rotate(-420deg); }
+        }
+
+        @keyframes orbit3 {
+            from { transform: rotate(120deg) translateX(45px) rotate(-120deg); }
+            to { transform: rotate(480deg) translateX(45px) rotate(-480deg); }
+        }
+
+        @keyframes orbit4 {
+            from { transform: translateX(-50%) rotate(180deg) translateX(45px) rotate(-180deg); }
+            to { transform: translateX(-50%) rotate(540deg) translateX(45px) rotate(-540deg); }
+        }
+
+        @keyframes orbit5 {
+            from { transform: rotate(240deg) translateX(45px) rotate(-240deg); }
+            to { transform: rotate(600deg) translateX(45px) rotate(-600deg); }
+        }
+
+        @keyframes orbit6 {
+            from { transform: rotate(300deg) translateX(45px) rotate(-300deg); }
+            to { transform: rotate(660deg) translateX(45px) rotate(-660deg); }
+        }
+
+        /* Access denied animation */
+        .access-denied {
+            color: #ff0000;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            animation: redPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes redPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Revenue chart desktop */
+        .revenue-chart {
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid #2d3748;
+        }
+
+        /* Scroll blocker overlay */
+        .scroll-blocker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .scroll-blocker.active {
+            display: flex;
+        }
+
+        .scroll-message {
+            background: rgba(45, 55, 72, 0.9);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            margin: 40px;
+            border: 2px solid rgba(220, 38, 38, 0.6);
+            box-shadow: 
+                0 0 30px rgba(220, 38, 38, 0.4),
+                0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .scroll-message h3 {
+            color: #fca5a5;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .scroll-message p {
+            color: #e3e8ee;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            font-size: 1.1rem;
+        }
+
+        .scroll-message .arrow {
+            font-size: 3rem;
+            color: #fca5a5;
+            animation: bounceArrow 1s ease-in-out infinite;
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Modal styles for desktop */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f36 50%, #0a0e27 100%);
+            margin: 3% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            color: #e3e8ee;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(100vh);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .close {
+            color: #86efac;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(134, 239, 172, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            background: rgba(134, 239, 172, 0.2);
+            transform: scale(1.1);
+        }
+
+        .modal h3 {
+            color: #86efac;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            text-align: center;
+            padding-right: 60px;
+        }
+
+        .modal p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .modal ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        .modal li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            background: rgba(134, 239, 172, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 4px solid #86efac;
+        }
+
+        .highlight h4 {
+            color: #86efac;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Modal Styles for desktop */
+        .contact-modal {
+            background: #1a1f36;
+            border: 1px solid #2d3748;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .contact-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 10;
+            color: #e3e8ee;
+        }
+
+        .contact-content h3 {
+            color: #86efac;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 
+                0 0 15px rgba(134, 239, 172, 0.6),
+                0 0 30px rgba(134, 239, 172, 0.4);
+            font-weight: 600;
+        }
+
+        .contact-card {
+            background: rgba(45, 55, 72, 0.15);
+            border: none;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+        }
+
+        .contact-card h4 {
+            color: #64b5f6;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(100, 181, 246, 0.6);
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            color: #e3e8ee;
+            font-weight: 400;
+        }
+
+        .contact-info strong {
+            color: #64b5f6;
+            font-weight: 600;
+        }
+
+        /* MOBILE STYLES - Media Queries */
+        @media (max-width: 768px) {
+            .deck-container {
+                padding: 10px;
+            }
+
+            .slide {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            /* Mobile text sizes */
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .investment-title {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+
+            .hero-section {
+                padding: 30px 20px;
+            }
+
+            .hero-line-1 {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+            }
+
+            .hero-line-2 {
+                font-size: 0.9rem;
+            }
+
+            /* Mobile stats grid - single column */
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin: 30px 0;
+            }
+
+            .stat-card {
+                padding: 20px;
+                min-height: 80px;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+
+            .stat-label {
+                font-size: 1rem;
+            }
+
+            /* Mobile comparison - stacked layout */
+            .comparison-section {
+                display: block;
+                gap: 0;
+                margin: 30px 0;
+            }
+
+            .comparison-card {
+                margin-bottom: 20px;
+            }
+
+            .cli-demo, .mobile-demo {
+                min-height: 200px;
+                padding: 15px;
+                margin: 15px 0;
+            }
+
+            .cli-demo {
+                font-size: 0.8rem;
+            }
+
+            .access-denied {
+                font-size: 1.5rem;
+            }
+
+            /* Mobile problem grid - single column */
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin: 30px 0;
+            }
+
+            .problem-card, .solution-card {
+                padding: 20px;
+            }
+
+            .problem-card h3, .solution-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+
+            .problem-card p, .solution-card p {
+                font-size: 0.9rem;
+                text-align: center;
+            }
+
+            /* Mobile market visual */
+            .market-visual {
+                padding: 25px;
+                margin: 20px 0;
+            }
+
+            .market-size {
+                font-size: 2rem;
+                margin-bottom: 8px;
+            }
+
+            .market-visual p {
+                font-size: 0.9rem;
+            }
+
+            /* Mobile timeline - vertical layout */
+            .timeline {
+                margin: 30px 0;
+                display: block;
+            }
+
+            .timeline-item {
+                display: flex;
+                margin: 20px 0;
+                align-items: flex-start;
+                flex-direction: row;
+            }
+
+            .timeline-marker {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+                margin-right: 15px;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+
+            .timeline-content {
+                flex: 1;
+                padding: 15px;
+                text-align: left;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.1rem;
+                margin-bottom: 8px;
+            }
+
+            .timeline-content p {
+                font-size: 0.85rem;
+            }
+
+            /* Mobile team grid - 2 columns */
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                margin: 30px 0;
+            }
+
+            .team-member {
+                padding: 15px;
+            }
+
+            .team-avatar {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 10px;
+                font-size: 1.2rem;
+            }
+
+            .team-member h3 {
+                font-size: 1rem;
+                margin-bottom: 5px;
+            }
+
+            .team-member p {
+                font-size: 0.8rem;
+                margin-bottom: 5px;
+            }
+
+            /* Mobile feature list - single column */
+            .feature-list {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin: 20px 0;
+            }
+
+            .feature-item {
+                padding: 15px;
+            }
+
+            .feature-icon {
+                width: 15px;
+                height: 15px;
+                margin-right: 12px;
+            }
+
+            .feature-item h3 {
+                font-size: 1rem;
+                margin-bottom: 3px;
+            }
+
+            .feature-item p {
+                font-size: 0.8rem;
+            }
+
+            /* Mobile investment section */
+            .seed-round-card {
+                padding: 25px;
+                margin-bottom: 20px;
+            }
+
+            .seed-round-card div {
+                font-size: 1.5rem !important;
+                margin-bottom: 10px !important;
+            }
+
+            .use-of-funds-title {
+                font-size: 1.75rem;
+                margin-bottom: 15px;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+                margin-top: 30px;
+            }
+
+            .cta-section h1 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+            .cta-amount {
+                font-size: 2rem;
+                margin: 15px 0;
+            }
+
+            .roi-highlight {
+                padding: 20px;
+                margin: 20px 0;
+            }
+
+            /* Mobile buttons */
+            .invest-button, .disclaimer-button {
+                padding: 12.5px 25px;
+                width: 100%;
+                max-width: 375px;
+            }
+
+            .invest-text, .disclaimer-text {
+                font-size: 1.125rem;
+            }
+
+            .disclaimer-btn {
+                width: 120px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+
+            .disclaimer-btn.enlarged {
+                width: 200px;
+                height: 60px;
+                font-size: 1.1rem;
+            }
+
+            .disclaimer-btn.clicked {
+                width: 200px;
+                height: 60px;
+                font-size: 1.1rem;
+            }
+
+            /* Mobile hero animation - smaller scale */
+            .hero-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-main-container {
+                width: 160px;
+                height: 160px;
+                border-radius: 40px;
+            }
+
+            .hero-inner-container {
+                width: 100px;
+                height: 100px;
+                border-radius: 25px;
+            }
+
+            .hero-central-dial {
+                width: 40px;
+                height: 40px;
+            }
+
+            .hero-dial-center {
+                width: 15px;
+                height: 15px;
+            }
+
+            .hero-outer-ring {
+                width: 200px;
+                height: 200px;
+            }
+
+            /* Mobile floating elements - smaller and repositioned */
+            .hero-key {
+                width: 12px;
+                height: 12px;
+            }
+
+            .hero-key::after {
+                right: -4px;
+                top: 4px;
+                width: 6px;
+                height: 4px;
+            }
+
+            .hero-diamond {
+                width: 10px;
+                height: 10px;
+            }
+
+            .hero-diamond::after {
+                width: 3px;
+                height: 3px;
+            }
+
+            .hero-dot {
+                width: 4px;
+                height: 4px;
+            }
+
+            .hero-dot-large {
+                width: 8px;
+                height: 8px;
+            }
+
+            .hero-particle {
+                width: 2px;
+                height: 2px;
+            }
+
+            /* Mobile positioning for floating elements */
+            .hero-element-1 { top: 30px; left: 60px; }
+            .hero-element-2 { top: 25px; left: 120px; }
+            .hero-element-3 { top: 35px; right: 50px; }
+            .hero-element-4 { top: 80px; right: 30px; }
+            .hero-element-5 { bottom: 80px; right: 40px; }
+            .hero-element-6 { bottom: 30px; right: 90px; }
+            .hero-element-7 { bottom: 25px; left: 110px; }
+            .hero-element-8 { bottom: 60px; left: 60px; }
+            .hero-element-9 { top: 120px; left: 30px; }
+            .hero-element-10 { top: 160px; right: 25px; }
+
+            .hero-particle-1 { top: 70px; left: 90px; }
+            .hero-particle-2 { top: 90px; right: 80px; }
+            .hero-particle-3 { bottom: 110px; left: 80px; }
+            .hero-particle-4 { bottom: 90px; right: 90px; }
+            .hero-particle-5 { top: 110px; left: 200px; }
+            .hero-particle-6 { bottom: 130px; right: 110px; }
+
+            @keyframes floatingBob {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+
+            @keyframes particleFloat {
+                0%, 100% { opacity: 0.3; transform: translateY(0px); }
+                50% { opacity: 0.8; transform: translateY(-5px); }
+            }
+
+            /* Mobile green phone - smaller scale */
+            .mobile-device {
+                width: 120px;
+                height: 200px;
+                border-radius: 20px;
+            }
+
+            .device-speaker {
+                top: 8px;
+                width: 30px;
+                height: 3px;
+            }
+
+            .device-screen {
+                top: 18px;
+                left: 8px;
+                right: 8px;
+                bottom: 18px;
+                border-radius: 15px;
+            }
+
+            .home-indicator {
+                bottom: 6px;
+                width: 25px;
+                height: 2px;
+            }
+
+            .security-hub {
+                width: 60px;
+                height: 60px;
+            }
+
+            .vault-shield {
+                width: 30px;
+                height: 35px;
+            }
+
+            .lock-icon {
+                font-size: 12px;
+            }
+
+            .app-orbit {
+                width: 70px;
+                height: 70px;
+            }
+
+            .platform-icon {
+                width: 16px;
+                height: 16px;
+                font-size: 8px;
+            }
+
+            .security-ring.ring-inner {
+                width: 65px;
+                height: 65px;
+            }
+
+            .security-ring.ring-middle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .security-ring.ring-outer {
+                width: 95px;
+                height: 95px;
+            }
+
+            @keyframes orbit1 {
+                from { transform: translateX(-50%) rotate(0deg) translateX(30px) rotate(0deg); }
+                to { transform: translateX(-50%) rotate(360deg) translateX(30px) rotate(-360deg); }
+            }
+
+            @keyframes orbit2 {
+                from { transform: rotate(60deg) translateX(30px) rotate(-60deg); }
+                to { transform: rotate(420deg) translateX(30px) rotate(-420deg); }
+            }
+
+            @keyframes orbit3 {
+                from { transform: rotate(120deg) translateX(30px) rotate(-120deg); }
+                to { transform: rotate(480deg) translateX(30px) rotate(-480deg); }
+            }
+
+            @keyframes orbit4 {
+                from { transform: translateX(-50%) rotate(180deg) translateX(30px) rotate(-180deg); }
+                to { transform: translateX(-50%) rotate(540deg) translateX(30px) rotate(-540deg); }
+            }
+
+            @keyframes orbit5 {
+                from { transform: rotate(240deg) translateX(30px) rotate(-240deg); }
+                to { transform: rotate(600deg) translateX(30px) rotate(-600deg); }
+            }
+
+            @keyframes orbit6 {
+                from { transform: rotate(300deg) translateX(30px) rotate(-300deg); }
+                to { transform: rotate(660deg) translateX(30px) rotate(-660deg); }
+            }
+
+            /* Mobile revenue chart */
+            .revenue-chart {
+                padding: 20px;
+                margin: 20px 0;
+            }
+
+            .revenue-chart h3 {
+                margin-bottom: 15px;
+            }
+
+            .revenue-chart div {
+                font-size: 0.8rem;
+            }
+
+            /* Mobile scroll blocker */
+            .scroll-message {
+                padding: 30px;
+                max-width: 400px;
+                margin: 20px;
+            }
+
+            .scroll-message h3 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .scroll-message p {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .scroll-message .arrow {
+                font-size: 2rem;
+            }
+
+            @keyframes bounceArrow {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+
+            /* Mobile modal styles */
+            .modal-content {
+                margin: 5% auto;
+                padding: 20px;
+                width: 95%;
+                max-width: 500px;
+                max-height: 85vh;
+            }
+
+            .close {
+                font-size: 24px;
+                right: 15px;
+                top: 10px;
+                width: 35px;
+                height: 35px;
+            }
+
+            .modal h3 {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+                padding-right: 40px;
+            }
+
+            .modal p {
+                font-size: 0.9rem;
+                margin-bottom: 12px;
+            }
+
+            .modal ul {
+                margin: 15px 0;
+                padding-left: 20px;
+            }
+
+            .modal li {
+                font-size: 0.85rem;
+                margin-bottom: 8px;
+            }
+
+            .highlight {
+                padding: 15px;
+                margin: 15px 0;
+            }
+
+            .highlight h4 {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+
+            /* Mobile contact modal */
+            .contact-content h3 {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .contact-card {
+                padding: 25px;
+                margin: 20px 0;
+            }
+
+            .contact-card h4 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .contact-info p {
+                font-size: 1.1rem;
+                margin: 10px 0;
+            }
+
+            /* Single column on smallest screens */
+            @media (max-width: 480px) {
+                .team-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .disclaimer-btn.enlarged,
+                .disclaimer-btn.clicked {
+                    width: 120px;
+                    height: 50px;
+                    font-size: 0.9rem;
+                }
+            }
+        }
+
+        /* Investment Opportunity Page - Enhanced Mobile Optimization */
+        .investment-slide {
+            padding: clamp(10px, 3vw, 40px);
+        }
+
+        .investment-title {
+            font-size: clamp(1.5rem, 5vw, 3rem) !important;
+            margin-bottom: clamp(10px, 3vw, 30px) !important;
+        }
+
+        .seed-round-card {
+            padding: clamp(12px, 4vw, 40px) !important;
+            margin-bottom: clamp(12px, 3vw, 30px) !important;
+        }
+
+        .seed-round-card div {
+            font-size: clamp(1rem, 3.5vw, 1.8rem) !important;
+            margin-bottom: clamp(5px, 1.5vw, 15px) !important;
+        }
+
+        .use-of-funds-title {
+            font-size: clamp(1.1rem, 3.5vw, 2.2rem) !important;
+            margin-bottom: clamp(8px, 2vw, 20px) !important;
+        }
+
+        /* ROI Calculator - Enhanced Mobile Optimization */
+        .roi-calculator-container {
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 15px;
+            padding: clamp(12px, 3vw, 30px);
+            margin: clamp(12px, 3vw, 30px) 0;
+            border: 1px solid #2d3748;
+        }
+
+        .roi-calculator-container h3 {
+            font-size: clamp(1rem, 3vw, 1.8rem) !important;
+            margin-bottom: clamp(8px, 2vw, 20px) !important;
+        }
+
+        .roi-calculator-container h4 {
+            font-size: clamp(0.9rem, 2.2vw, 1.3rem) !important;
+            margin-bottom: clamp(6px, 1.5vw, 15px) !important;
+        }
+
+        .roi-calculator-container label {
+            font-size: clamp(0.75rem, 1.8vw, 1rem) !important;
+            margin-bottom: clamp(4px, 1vw, 10px) !important;
+        }
+
+        .roi-calculator-container select {
+            font-size: clamp(0.65rem, 1.8vw, 0.9rem) !important;
+            padding: clamp(5px, 1.2vw, 8px) !important;
+            min-height: 40px;
+        }
+
+        .roi-calculator-container .company-metrics,
+        .roi-calculator-container .your-returns {
+            padding: clamp(8px, 2.5vw, 15px) !important;
+            margin-bottom: clamp(6px, 1.5vw, 15px) !important;
+        }
+
+        .roi-calculator-container .company-metrics h5,
+        .roi-calculator-container .your-returns h5 {
+            font-size: clamp(0.8rem, 2.2vw, 1.1rem) !important;
+            margin-bottom: clamp(4px, 1vw, 10px) !important;
+        }
+
+        .roi-calculator-container .grid-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(4px, 1.5vw, 10px);
+            font-size: clamp(0.65rem, 1.8vw, 0.9rem) !important;
+        }
+
+        .roi-calculator-container .valuation-details {
+            margin-top: clamp(4px, 1.5vw, 10px);
+            font-size: clamp(0.6rem, 1.6vw, 0.8rem) !important;
+        }
+
+        .roi-calculator-container .return-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(6px, 2vw, 15px);
+        }
+
+        .roi-calculator-container .return-amount {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem) !important;
+        }
+
+        .roi-calculator-container .total-return-section {
+            margin-top: clamp(6px, 2vw, 15px);
+            padding-top: clamp(6px, 2vw, 15px);
+            text-align: center;
+        }
+
+        .roi-calculator-container .total-return-amount {
+            font-size: clamp(1rem, 3vw, 1.4rem) !important;
+        }
+
+        .roi-calculator-container .roi-multiple {
+            font-size: clamp(0.95rem, 2.8vw, 1.3rem) !important;
+        }
+
+        .roi-calculator-container .calculator-buttons {
+            margin-top: clamp(8px, 2.5vw, 20px);
+            text-align: center;
+        }
+
+        .roi-calculator-container .calculator-button {
+            background: rgba(100, 181, 246, 0.1);
+            border: 1px solid #64b5f6;
+            padding: clamp(6px, 1.8vw, 12px) clamp(12px, 3vw, 25px);
+            border-radius: 8px;
+            color: #64b5f6;
+            font-weight: 600;
+            font-size: clamp(0.65rem, 1.8vw, 0.9rem) !important;
+            margin: clamp(4px, 1vw, 8px) 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: auto;
+            max-width: none;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .roi-calculator-container .calculator-button:hover {
+            background: rgba(100, 181, 246, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 181, 246, 0.4);
+        }
+
+        .closing-text-container {
+            margin-top: clamp(12px, 3vw, 30px);
+            text-align: center;
+        }
+
+        .closing-text-container p {
+            font-size: clamp(0.65rem, 1.8vw, 0.85rem) !important;
+            margin-bottom: clamp(6px, 1.5vw, 15px) !important;
+        }
+
+        .closing-text-container h2 {
+            font-size: clamp(0.7rem, 2vw, 1rem) !important;
+            line-height: 1.1 !important;
+            margin: 0 !important;
+        }
+
+        /* Enhanced Mobile Responsive grid adjustments */
+        @media (max-width: 768px) {
+            .roi-calculator-container .grid-values {
+                grid-template-columns: 1fr;
+                gap: clamp(2px, 0.8vw, 5px);
+            }
+
+            .roi-calculator-container .return-values {
+                grid-template-columns: 1fr;
+                gap: clamp(4px, 1.5vw, 8px);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: clamp(8px, 2.5vw, 15px);
+            }
+
+            .roi-calculator-container select {
+                min-height: 36px;
+            }
+
+            .roi-calculator-container .calculator-button {
+                min-height: 36px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            /* Force single column for mobile calculator results */
+            #mainProjectionResults div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+                gap: clamp(3px, 1vw, 6px) !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: clamp(6px, 2vw, 12px);
+            }
+
+            .investment-slide {
+                padding: clamp(8px, 2vw, 15px);
+            }
+
+            .roi-calculator-container {
+                padding: clamp(8px, 2vw, 15px);
+                margin: clamp(8px, 2vw, 15px) 0;
+            }
+
+            .roi-calculator-container select {
+                min-height: 32px;
+                font-size: 0.7rem !important;
+            }
+
+            .roi-calculator-container .calculator-button {
+                min-height: 32px;
+                font-size: 0.7rem !important;
+                padding: 6px 12px;
+            }
+
+            .seed-round-card {
+                padding: 10px !important;
+            }
+
+            .seed-round-card div {
+                font-size: 1rem !important;
+                margin-bottom: 4px !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .investment-title {
+                font-size: 1.3rem !important;
+            }
+
+            .roi-calculator-container h3 {
+                font-size: 0.9rem !important;
+            }
+
+            .roi-calculator-container .grid-values,
+            .roi-calculator-container .valuation-details {
+                font-size: 0.6rem !important;
+            }
+
+            .roi-calculator-container .return-amount {
+                font-size: 0.8rem !important;
+            }
+
+            .roi-calculator-container .total-return-amount {
+                font-size: 0.9rem !important;
+            }
+
+            .roi-calculator-container .roi-multiple {
+                font-size: 0.85rem !important;
+            }
+        }
+        .modal-close-btn {
+            background: rgba(100, 181, 246, 0.2);
+            border: 2px solid #64b5f6;
+            color: #64b5f6;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 20px auto 0;
+            display: block;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(100, 181, 246, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 181, 246, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .modal-close-btn {
+                width: 100%;
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+        }
+        .stat-card, .market-visual, .feature-item, .problem-card, .solution-card, .seed-round-card, .invest-button, .disclaimer-btn, .contact-card {
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading optimization */
+        .slide {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+    <div class="deck-container">
+        <!-- Slide 1: Title -->
+        <div class="slide hero-section">
+            <!-- Background hero animation - positioned absolutely behind everything -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.4; pointer-events: none; z-index: 0;">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content - positioned normally with higher z-index -->
+            <div style="position: relative; z-index: 10;">
+                <h1>Credi-Vault</h1>
+                <div class="hero-tagline">
+                    <div class="hero-line-1">Create anywhere.</div>
+                    <div class="hero-line-2">No matter where you code.</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="openModal('marketSizeModal')">
+                        <span class="stat-number">$1.5B</span>
+                        <span class="stat-label">Market Size (2024)</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('replitModal')">
+                        <span class="stat-number">25M+</span>
+                        <span class="stat-label">Replit Users</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('cagrModal')">
+                        <span class="stat-number">16%</span>
+                        <span class="stat-label">Annual Growth</span>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; margin-top: 15px;">
+                    <div class="disclaimer-btn" onclick="openModal('disclaimerModal')">
+                        Disclaimer
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <h2>The Problem</h2>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h3 style="color: #e3e8ee; font-size: 1.2rem;">Gen Z Developers Hit a Wall</h3>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Manual API Key Hell</h3>
+                    <p>Young developers constantly copy-paste API keys. When keys expire, apps break and they don't know how to fix them.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>CLI Intimidation</h3>
+                    <p>AWS CLI and HashiCorp Vault require command-line expertise that 90% of Gen Z app builders don't have.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Broken Dreams</h3>
+                    <p>Talented creators abandon projects when technical friction overwhelms them. They want to build, not troubleshoot.</p>
+                </div>
+            </div>
+            <div class="market-visual" onclick="openModal('genZDeveloperModal')">
+                <div class="market-size">75%</div>
+                <p>of Replit users are under 25 and prefer visual, mobile-first tools over command-line interfaces</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Market Opportunity -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Massive Underserved Market</h2>
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('secretMgmtModal')">
+                    <span class="stat-label">Secret Management Market Analysis</span>
+                </div>
+                <div class="stat-card" onclick="openModal('projectedMarketModal')">
+                    <span class="stat-label">Growth Projections to 2033</span>
+                </div>
+                <div class="stat-card" onclick="openModal('replitUsersModal')">
+                    <span class="stat-label">25 Million Underserved Developers</span>
+                </div>
+                <div class="stat-card" onclick="openModal('onePasswordModal')">
+                    <span class="stat-label">Why 1Password Doesn't Work</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Platform Success Stories -->
+        <div class="slide">
+            <h2 style="color: #ffffff;">Platform Success Stories</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('replitValuationModal')">
+                    <span class="stat-number">$1.2B</span>
+                    <span class="stat-label">Replit Valuation</span>
+                </div>
+                <div class="stat-card" onclick="openModal('vercelValuationModal')">
+                    <span class="stat-number">$2.5B</span>
+                    <span class="stat-label">Vercel Valuation</span>
+                </div>
+                <div class="stat-card" onclick="openModal('onePasswordValuationModal')">
+                    <span class="stat-number">$6.8B</span>
+                    <span class="stat-label">1Password Valuation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Our Solution -->
+        <div class="slide">
+            <h2>Mobile-First is Today's Standard</h2>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h3 style="color: #86efac; font-size: 1.3rem; margin-bottom: 8px;">Big Business Solutions</h3>
+                <h3 style="color: #86efac; font-size: 1rem;">Small Business Costs</h3>
+            </div>
+            
+            <div class="comparison-section">
+                <div class="comparison-card">
+                    <h3 style="text-align: center; margin-bottom: 10px;">Before Cred-Vault</h3>
+                    <div class="problem-card">
+                        <p style="text-align: center;">• Manual copy-paste of API keys<br>
+                        • Apps break when keys expire<br>
+                        • No idea how to fix credential issues<br>
+                        • Complex CLI tools intimidate beginners</p>
+                    </div>
+                    
+                    <h3 style="text-align: center; margin: 15px 0;">CLI seems prehistoric to Gen Z</h3>
+                    <div class="cli-demo">
+                        <div style="text-align: center;">
+                            <div>$ aws configure</div>
+                            <div>AWS Access Key ID [None]: </div>
+                            <div>AWS Secret Access Key [None]: </div>
+                            <div>$ aws secretsmanager create-secret \</div>
+                            <div>&nbsp;&nbsp;--name "MyAPIKey" \</div>
+                            <div>&nbsp;&nbsp;--secret-string "sk-proj..."</div>
+                        </div>
+                        <div class="access-denied">ACCESS DENIED</div>
+                    </div>
+                </div>
+                
+                <div class="comparison-card">
+                    <h3 style="text-align: center; margin-bottom: 10px;">After Cred-Vault</h3>
+                    <div class="solution-card">
+                        <p style="text-align: center;">• One-time setup, credentials managed automatically<br>
+                        • Auto-rotation prevents app breakdowns<br>
+                        • Mobile-first interface, no terminal required<br>
+                        • Simple SDK: CrediVault.get('API_KEY')</p>
+                    </div>
+                    
+                    <div class="mobile-demo">
+                        <div class="green-phone-container">
+                            <div class="mobile-device">
+                                <div class="device-speaker"></div>
+                                <div class="device-screen">
+                                    <div class="security-hub">
+                                        <div class="vault-shield">
+                                            <div class="lock-icon">🔒</div>
+                                        </div>
+                                        
+                                        <div class="app-orbit">
+                                            <div class="platform-icon icon-ai">AI</div>
+                                            <div class="platform-icon icon-github">⚡</div>
+                                            <div class="platform-icon icon-replit">R</div>
+                                            <div class="platform-icon icon-vercel">▲</div>
+                                            <div class="platform-icon icon-claude">C</div>
+                                            <div class="platform-icon icon-api">🔑</div>
+                                        </div>
+                                        
+                                        <div class="security-ring ring-inner"></div>
+                                        <div class="security-ring ring-middle"></div>
+                                        <div class="security-ring ring-outer"></div>
+                                        
+                                        <div class="connection-beam beam-1"></div>
+                                        <div class="connection-beam beam-2"></div>
+                                        <div class="connection-beam beam-3"></div>
+                                        <div class="connection-beam beam-4"></div>
+                                    </div>
+                                </div>
+                                <div class="home-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 0.9rem; margin-top: 25px; color: #e3e8ee; font-weight: 600;"><strong>We are the first<br>consumer-grade<br>developer-focused<br>credential manager<br>built for mobile<br>made for motion.</strong></p>
+        </div>
+
+        <!-- Slide 5: Revenue Model -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Scalable Revenue Model</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('pricingModal')">
+                    <span class="stat-number">$7</span>
+                    <span class="stat-label">Monthly Per Developer</span>
+                </div>
+                <div class="stat-card" onclick="openModal('teamPlansModal')">
+                    <span class="stat-number">$50</span>
+                    <span class="stat-label">Team Plans (5-10 seats)</span>
+                </div>
+                <div class="stat-card" onclick="openModal('marginsModal')">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Gross Margins</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue with rest of slides... -->
+        <!-- Slide 6: Revenue Projections -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Same hero animation structure -->
+                    <div class="hero-outer-ring"></div>
+                    <div class="hero-floating-element hero-element-1"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-4"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-8"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-2"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-3"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-5"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-6"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-7"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-9"><div class="hero-dot-large"></div></div>
+                    <div class="hero-floating-element hero-element-10"><div class="hero-dot-large"></div></div>
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    <div class="hero-main-container">
+                        <div class="hero-inner-container">
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Revenue Projections</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('year1Modal')">
+                    <span class="stat-number">$840K</span>
+                    <span class="stat-label">Year 1 ARR</span>
+                </div>
+                <div class="stat-card" onclick="openModal('year2Modal')">
+                    <span class="stat-number">$3.4M</span>
+                    <span class="stat-label">Year 2 ARR</span>
+                </div>
+                <div class="stat-card" onclick="openModal('year3Modal')">
+                    <span class="stat-number">$8.4M</span>
+                    <span class="stat-label">Year 3 ARR</span>
+                </div>
+                <div class="stat-card" onclick="openModal('year5Modal')">
+                    <span class="stat-number">$21M</span>
+                    <span class="stat-label">Year 5 ARR</span>
+                </div>
+            </div>
+
+            <div class="market-visual" onclick="openModal('replitTargetModal')">
+                <h3>Conservative Penetration</h3>
+                <div class="market-size">0.4%</div>
+                <p>of Replit's 25M users = 100,000 customers = $8.4M ARR</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Marketing Strategy -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Same hero animation structure -->
+                    <div class="hero-outer-ring"></div>
+                    <div class="hero-floating-element hero-element-1"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-4"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-8"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-2"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-3"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-5"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-6"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-7"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-9"><div class="hero-dot-large"></div></div>
+                    <div class="hero-floating-element hero-element-10"><div class="hero-dot-large"></div></div>
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    <div class="hero-main-container">
+                        <div class="hero-inner-container">
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Marketing</h2>
+            <h3 style="text-align: center; margin-bottom: 20px;">Where Gen Z Lives</h3>
+            
+            <h3 style="text-align: center;">Year 1 Budget: $400K</h3>
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('digitalAdsModal')">
+                    <span class="stat-number">$150K</span>
+                    <span class="stat-label">Digital Ads</span>
+                </div>
+                <div class="stat-card" onclick="openModal('influencersModal')">
+                    <span class="stat-number">$60K</span>
+                    <span class="stat-label">Coding Influencers</span>
+                </div>
+                <div class="stat-card" onclick="openModal('partnershipsModal')">
+                    <span class="stat-number">$100K</span>
+                    <span class="stat-label">Platform Partnerships</span>
+                </div>
+                <div class="stat-card" onclick="openModal('hackathonsModal')">
+                    <span class="stat-number">$90K</span>
+                    <span class="stat-label">Hackathons & Content</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Brand Positioning -->
+        <div class="slide">
+            <h2>Brand Positioning</h2>
+            
+            <div class="solution-card">
+                <p style="text-align: center; line-height: 1.6;">
+                    Credi‑Vault is freedom for creators—the feeling of owning your tools, your keys, and your future.<br><br>
+                    We're the quiet confidence that wherever you go to code, your power comes with you.<br><br>
+                    We exist to unlock creativity without walls, giving new builders the courage to start and the freedom to keep moving.
+                </p>
+                <p style="text-align: center; margin-top: 20px;"><strong>Channels:</strong> YouTube, TikTok, Discord, GitHub</p>
+            </div>
+
+            <div class="feature-list">
+                <div class="feature-item" onclick="openModal('freemiumModal')">
+                    <div class="feature-icon"></div>
+                    <div>
+                        <h3>Freemium Model</h3>
+                        <p>1 API credential free, upgrade for more</p>
+                    </div>
+                </div>
+                <div class="feature-item" onclick="openModal('creatorContentModal')">
+                    <div class="feature-icon"></div>
+                    <div>
+                        <h3>Creator Content</h3>
+                        <p>Sponsored videos showing real saves</p>
+                    </div>
+                </div>
+                <div class="feature-item" onclick="openModal('aiSafetyModal')">
+                    <div class="feature-icon"></div>
+                    <div>
+                        <h3>AI Safety Messaging</h3>
+                        <p>Protect credentials from AI chat logs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Financial Projections -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Same hero animation structure -->
+                    <div class="hero-outer-ring"></div>
+                    <div class="hero-floating-element hero-element-1"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-4"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-8"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-2"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-3"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-5"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-6"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-7"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-9"><div class="hero-dot-large"></div></div>
+                    <div class="hero-floating-element hero-element-10"><div class="hero-dot-large"></div></div>
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    <div class="hero-main-container">
+                        <div class="hero-inner-container">
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Path to Profitability</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('mvpCostModal')">
+                    <span class="stat-number">$150K</span>
+                    <span class="stat-label">Minimum Viable Product</span>
+                </div>
+                <div class="stat-card" onclick="openModal('operatingCostModal')">
+                    <span class="stat-number">$8K/mo</span>
+                    <span class="stat-label">Operating Costs</span>
+                </div>
+                <div class="stat-card" onclick="openModal('profitabilityModal')">
+                    <span class="stat-number">18 mo</span>
+                    <span class="stat-label">Path to Profitability</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Investment Opportunity -->
+        <div class="slide">
+        <div class="slide">
+            <h1 class="investment-title">Investment Opportunity</h1>
+            
+            <div class="seed-round-card">
+                <div style="font-size: 1.8rem; margin-bottom: 15px; text-align: center; color: #ffffff; font-weight: 600;">Seed Round</div>
+                <div style="font-size: 1.8rem; margin-bottom: 15px; text-align: center; color: #ffffff; font-weight: 600;">$1.5 Million</div>
+                <div style="font-size: 1.8rem; margin-bottom: 15px; text-align: center; color: #ffffff; font-weight: 600;">for 20% Equity</div>
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <h3 class="use-of-funds-title">Use of Funds</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="openModal('developmentFundsModal')">
+                        <span class="stat-number">$600K</span>
+                        <span class="stat-label">Development</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('marketingFundsModal')">
+                        <span class="stat-number">$300K</span>
+                        <span class="stat-label">Marketing</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('teamFundsModal')">
+                        <span class="stat-number">$400K</span>
+                        <span class="stat-label">Team</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('infrastructureFundsModal')">
+                        <span class="stat-number">$200K</span>
+                        <span class="stat-label">Infrastructure</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ROI Calculator Card - Now visible on main slide -->
+            <div style="background: rgba(45, 55, 72, 0.3); border-radius: 15px; padding: 30px; margin: 30px 0; border: 1px solid #2d3748;">
+                <h3 style="text-align: center; margin-bottom: 20px; color: #64b5f6;">Projected ROI Calculator</h3>
+                
+                <div style="background: rgba(100, 181, 246, 0.1); padding: 20px; border-radius: 10px;">
+                    <h4 style="color: #86efac; margin-bottom: 15px;">Investment Scenario Builder:</h4>
+                    
+                    <!-- Growth Scenario Dropdown -->
+                    <div style="margin: 15px 0;">
+                        <label for="mainGrowthScenario" style="display: block; margin-bottom: 10px; font-weight: 600; color: #e3e8ee;">Growth Scenario:</label>
+                        <select id="mainGrowthScenario" onchange="calculateMainROI()" style="padding: 8px; border-radius: 5px; background: #2d3748; color: #e3e8ee; border: 1px solid #64b5f6; width: 100%; font-size: 0.9rem; max-width: 100%; box-sizing: border-box;">
+                            <option value="">Select Growth Scenario</option>
+                            <option value="conservative">Conservative (100K users)</option>
+                            <option value="medium">Medium (200K users)</option>
+                            <option value="aggressive">Aggressive (350K users)</option>
+                        </select>
+                    </div>
+
+                    <!-- Investment Term Dropdown -->
+                    <div style="margin: 15px 0;">
+                        <label for="mainInvestmentTerm" style="display: block; margin-bottom: 10px; font-weight: 600; color: #e3e8ee;">Investment Term:</label>
+                        <select id="mainInvestmentTerm" onchange="calculateMainROI()" style="padding: 8px; border-radius: 5px; background: #2d3748; color: #e3e8ee; border: 1px solid #64b5f6; width: 100%; font-size: 0.9rem; max-width: 100%; box-sizing: border-box;">
+                            <option value="">Select Investment Term</option>
+                            <option value="3">3 Years</option>
+                            <option value="5">5 Years</option>
+                            <option value="7">7 Years</option>
+                        </select>
+                    </div>
+
+                    <!-- Investment Amount Dropdown -->
+                    <div style="margin: 15px 0;">
+                        <label for="mainInvestmentAmount" style="display: block; margin-bottom: 10px; font-weight: 600; color: #e3e8ee;">Investment Amount:</label>
+                        <select id="mainInvestmentAmount" onchange="calculateMainROI()" style="padding: 8px; border-radius: 5px; background: #2d3748; color: #e3e8ee; border: 1px solid #64b5f6; width: 100%; font-size: 0.9rem; max-width: 100%; box-sizing: border-box;">
+                            <option value="">Select Investment Amount</option>
+                            <option value="100000">$100,000</option>
+                            <option value="150000">$150,000</option>
+                            <option value="200000">$200,000</option>
+                            <option value="350000">$350,000</option>
+                            <option value="700000">$700,000</option>
+                            <option value="1000000">$1,000,000</option>
+                            <option value="1500000">$1,500,000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results Card -->
+                <div id="mainProjectionResults" style="background: rgba(100, 181, 246, 0.1); padding: 20px; border-radius: 10px; margin-top: 20px; display: none;">
+                    <h4 style="color: #64b5f6; margin-bottom: 15px; text-align: center;">Your Investment Projections</h4>
+                    
+                    <!-- Company Metrics -->
+                    <div style="background: rgba(45, 55, 72, 0.3); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <h5 style="color: #86efac; margin-bottom: 10px;">Company Metrics:</h5>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem;">
+                            <div><strong>Users:</strong> <span id="mainProjectedUsers">XXXXX</span> paying customers</div>
+                            <div><strong>ARPU:</strong> $<span id="mainProjectedARPU">XX</span>/year average</div>
+                            <div><strong>Annual Revenue:</strong> $<span id="mainProjectedRevenue">X.X</span>M ARR</div>
+                            <div><strong>Company Valuation:</strong> $<span id="mainProjectedValuation">XXX</span>M</div>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.8rem; color: #64b5f6;">
+                            <div><strong>Valuation Multiple:</strong> <span id="mainRevenueMultiple">X.Xx</span> revenue multiple</div>
+                            <div><strong>Your Ownership:</strong> <span id="mainEquityPercentage">X.XX</span>% of company</div>
+                        </div>
+                    </div>
+
+                    <!-- Your Returns -->
+                    <div style="background: rgba(22, 101, 52, 0.2); padding: 15px; border-radius: 8px;">
+                        <h5 style="color: #86efac; margin-bottom: 10px;">Your Returns:</h5>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <strong>Cumulative Profits:</strong><br>
+                                <span id="mainProjectedProfits" style="color: #86efac; font-size: 1.2rem;">$XXX,XXX</span>
+                            </div>
+                            <div>
+                                <strong>Equity Value:</strong><br>
+                                <span id="mainProjectedEquity" style="color: #86efac; font-size: 1.2rem;">$X,XXX,XXX</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #64b5f6; text-align: center;">
+                            <strong>Total Return:</strong> <span id="mainProjectedTotal" style="color: #86efac; font-size: 1.4rem; font-weight: bold;">$X,XXX,XXX</span><br>
+                            <strong>ROI Multiple:</strong> <span id="mainProjectedMultiple" style="color: #86efac; font-size: 1.3rem;">XX.Xx</span>
+                        </div>
+                        
+                        <!-- Math Behind Numbers Button -->
+                        <div style="margin-top: 15px; text-align: center;">
+                            <div class="disclaimer-button" onclick="openModal('mathAssumptionsModal')" style="background: rgba(100, 181, 246, 0.1); border: 1px solid #64b5f6; width: auto; max-width: none;">
+                                <span class="disclaimer-text" style="font-size: 0.9rem;">The Math Behind Our Numbers</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Invest With Us Button - Now appears in calculation results -->
+                        <div style="margin-top: 15px; text-align: center;">
+                            <div class="disclaimer-button" onclick="openModal('contactModal')" style="background: rgba(100, 181, 246, 0.1); border: 1px solid #64b5f6; width: auto; max-width: none;">
+                                <span class="disclaimer-text" style="font-size: 0.9rem;">Invest With Us Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions when no selections made -->
+                <div id="mainSelectionsRequired" style="background: rgba(220, 38, 38, 0.1); padding: 15px; border-radius: 8px; text-align: center; margin-top: 20px;">
+                    <p style="color: #fca5a5; font-weight: 600;">Please select all three options above to see your projected returns.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <p style="font-size: 0.85rem; margin-bottom: 15px;">When technology moves fast, fortunes are made fast.</p>
+                <h2 style="font-size: 1rem; font-weight: 800; line-height: 1.1; margin: 0;">But only for the bold who invest in the future.</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Blocker Overlay -->
+    <div id="scrollBlocker" class="scroll-blocker">
+        <div class="scroll-message">
+            <h3>⚠️ Important Notice</h3>
+            <p>Please read the investment disclaimer before proceeding to view the full presentation.</p>
+            <div class="arrow">↑</div>
+            <div style="margin-top: 20px;">
+                <div class="disclaimer-btn enlarged" onclick="openModal('disclaimerModal')" style="margin: 0 auto;">
+                    Disclaimer
+                </div>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 15px; opacity: 0.8;">Click to read the disclaimer and continue</p>
+        </div>
+    </div>
+
+    <!-- Include all the modal HTML from the original... -->
+    <!-- Modal HTML structure remains the same, just include all modals -->
+    
+    <!-- Modals for Mobile -->
+    <div id="marketSizeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$1.5B Secret Management Market</h3>
+            <p>The market for tools that securely store and manage API keys, passwords, and certificates.</p>
+            
+            <div class="highlight">
+                <h4>Market Breakdown:</h4>
+                <ul>
+                    <li><strong>Enterprise:</strong> HashiCorp Vault, AWS Secrets</li>
+                    <li><strong>Developer:</strong> GitHub Secrets, GitLab CI/CD</li>
+                    <li><strong>Consumer:</strong> 1Password, LastPass</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Gap:</strong> No consumer-grade solution designed specifically for individual developers and small teams.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="replitModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Replit: The Gen Z Coding Platform</h3>
+            <p>Cloud-based coding platform - no downloads, setup, or configuration required.</p>
+            
+            <div class="highlight">
+                <h4>Why Gen Z Loves Replit:</h4>
+                <ul>
+                    <li><strong>Instant:</strong> Start coding immediately</li>
+                    <li><strong>Mobile-Friendly:</strong> Code on phones/tablets</li>
+                    <li><strong>Social:</strong> Share projects, collaborate</li>
+                    <li><strong>One-Click Deploy:</strong> Apps go live instantly</li>
+                </ul>
+            </div>
+            
+            <p><strong>Pain Point:</strong> When young developers need APIs, they hit a wall with credential management.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="cagrModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>16% Annual Growth Rate</h3>
+            <p><strong>CAGR</strong> = Compound Annual Growth Rate</p>
+            
+            <div class="highlight">
+                <h4>What 16% Means:</h4>
+                <ul>
+                    <li>Market doubles every ~4.5 years</li>
+                    <li>$1.5B today → $5.6B by 2033</li>
+                    <li>High growth for enterprise software</li>
+                </ul>
+            </div>
+            
+            <p><strong>Growth Drivers:</strong> API economy boom, security awareness, more developers, remote work.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Add all other modals here... -->
+    <div id="disclaimerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Investment Disclaimer</h3>
+            
+            <div class="highlight">
+                <h4>Important Notice:</h4>
+                <p><strong>This presentation is for informational purposes only and does not constitute an offer to sell or solicitation of an offer to buy any securities.</strong></p>
+            </div>
+            
+            <p><strong>Risk Warning:</strong> Investment in startup companies involves significant risk of loss. Past performance is not indicative of future results.</p>
+            
+            <p><strong>Forward-Looking Statements:</strong> This presentation contains forward-looking statements based on current expectations and assumptions. Actual results may differ materially from those projected.</p>
+            
+            <div class="highlight">
+                <h4>Key Investment Risks:</h4>
+                <ul>
+                    <li><strong>Market Risk:</strong> The credential management market may not develop as projected</li>
+                    <li><strong>Competition:</strong> Established players may enter the market with competing solutions</li>
+                    <li><strong>Execution Risk:</strong> The company may face challenges in product development or market penetration</li>
+                    <li><strong>Regulatory Risk:</strong> Changes in data security regulations may impact the business model</li>
+                    <li><strong>Technology Risk:</strong> Rapid technological changes may make the solution obsolete</li>
+                </ul>
+            </div>
+            
+            <p><strong>Professional Advice:</strong> Potential investors should consult with their financial, legal, and tax advisors before making any investment decision.</p>
+            
+            <p><strong>Confidentiality:</strong> This presentation contains confidential and proprietary information. Recipients agree to maintain strict confidentiality and not reproduce or distribute this information without written consent.</p>
+            
+            <div class="highlight">
+                <h4>Securities Law Notice:</h4>
+                <p>Any securities offered have not been registered under the Securities Act of 1933 and may not be offered or sold in the United States absent registration or applicable exemption from registration requirements.</p>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                <strong>By proceeding, you acknowledge that you have read and understood these disclaimers and risk factors.</strong>
+            </p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">I Understand - Continue</button>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal disclaimer-modal">
+        <div class="modal-content contact-modal">
+            <!-- Hero background animation -->
+            <div class="contact-hero-bg">
+                <div class="hero-container">
+                    <!-- Same hero animation structure -->
+                    <div class="hero-outer-ring"></div>
+                    <div class="hero-floating-element hero-element-1"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-4"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-8"><div class="hero-key"></div></div>
+                    <div class="hero-floating-element hero-element-2"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-3"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-5"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-6"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-7"><div class="hero-diamond"></div></div>
+                    <div class="hero-floating-element hero-element-9"><div class="hero-dot-large"></div></div>
+                    <div class="hero-floating-element hero-element-10"><div class="hero-dot-large"></div></div>
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    <div class="hero-main-container">
+                        <div class="hero-inner-container">
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact content -->
+            <div class="contact-content">
+                <span class="close" style="color: #ffffff;">&times;</span>
+                <h3>Let's Build the Future Together</h3>
+                
+                <div class="contact-card">
+                    <h4>Alex Alexander</h4>
+                    <div class="contact-info">
+                        <p><strong>Phone:</strong> 808-495-3586</p>
+                        <p><strong>Email:</strong> Integritylandanddevelopment@gmail.com</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; font-size: 1.1rem;">
+                    Ready to revolutionize credential management for Gen Z developers?
+                </p>
+                <p style="text-align: center; color: #64b5f6; font-weight: 600;">
+                    Let's discuss how we can capture this $1.5B market opportunity.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full modals with complete content -->
+    <div id="genZDeveloperModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>75% of Replit Users Under 25</h3>
+            <p>Generation Z developers have fundamentally different expectations for developer tools.</p>
+            
+            <div class="highlight">
+                <h4>Gen Z Developer Preferences:</h4>
+                <ul>
+                    <li><strong>Visual-First:</strong> GUI over command line</li>
+                    <li><strong>Mobile-Friendly:</strong> Work from phones/tablets</li>
+                    <li><strong>Instant Gratification:</strong> Zero setup time</li>
+                    <li><strong>Social:</strong> Share work easily</li>
+                </ul>
+            </div>
+            
+            <p><strong>The Opportunity:</strong> Traditional security tools ignore this massive user base entirely.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="secretMgmtModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Secret Management Market Analysis</h3>
+            <p>The $1.5B market is dominated by enterprise-focused solutions that ignore individual developers.</p>
+            
+            <div class="highlight">
+                <h4>Market Segments:</h4>
+                <ul>
+                    <li><strong>Enterprise (80%):</strong> HashiCorp Vault, CyberArk</li>
+                    <li><strong>DevOps (15%):</strong> AWS Secrets, Azure Key Vault</li>
+                    <li><strong>Individual (5%):</strong> Virtually unserved</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Opportunity:</strong> Capture the underserved 25M+ individual developers with a consumer-grade solution.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="projectedMarketModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Growth Projections to 2033</h3>
+            <p>Secret management market expected to reach $5.6B by 2033.</p>
+            
+            <div class="highlight">
+                <h4>Growth Drivers:</h4>
+                <ul>
+                    <li><strong>API Economy:</strong> More APIs = more secrets</li>
+                    <li><strong>Security Awareness:</strong> Data breaches drive adoption</li>
+                    <li><strong>Developer Growth:</strong> 28M developers by 2030</li>
+                    <li><strong>Remote Work:</strong> Distributed teams need secure sharing</li>
+                </ul>
+            </div>
+            
+            <p><strong>Conservative Target:</strong> Even 1% market share = $56M ARR by 2033.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="replitUsersModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>25 Million Underserved Developers</h3>
+            <p>Replit's massive user base represents our ideal target market.</p>
+            
+            <div class="highlight">
+                <h4>Replit User Profile:</h4>
+                <ul>
+                    <li><strong>Age:</strong> 75% under 25 years old</li>
+                    <li><strong>Experience:</strong> Beginner to intermediate</li>
+                    <li><strong>Preference:</strong> Visual tools over CLI</li>
+                    <li><strong>Pain Point:</strong> API key management</li>
+                </ul>
+            </div>
+            
+            <p><strong>Market Penetration Goal:</strong> 0.4% of Replit users = 100K customers = $8.4M ARR</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="onePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Why 1Password Doesn't Work</h3>
+            <p>1Password is designed for personal passwords, not developer workflows.</p>
+            
+            <div class="highlight">
+                <h4>1Password Limitations:</h4>
+                <ul>
+                    <li><strong>No Auto-Rotation:</strong> Manual key updates</li>
+                    <li><strong>No SDK:</strong> Can't integrate into code</li>
+                    <li><strong>Wrong UX:</strong> Built for passwords, not APIs</li>
+                    <li><strong>No Automation:</strong> Every action is manual</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Advantage:</strong> Purpose-built for developer workflows with automatic rotation and seamless integration.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="replitValuationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Replit's $1.2B Valuation</h3>
+            <p>Replit proved there's massive value in serving Gen Z developers.</p>
+            
+            <div class="highlight">
+                <h4>Replit's Success Factors:</h4>
+                <ul>
+                    <li><strong>Mobile-First:</strong> Code anywhere, anytime</li>
+                    <li><strong>Zero Setup:</strong> Instant coding environment</li>
+                    <li><strong>Social Features:</strong> Share and collaborate</li>
+                    <li><strong>Freemium Model:</strong> Easy adoption path</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Parallel:</strong> Apply the same principles to credential management for the same user base.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="vercelValuationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Vercel's $2.5B Valuation</h3>
+            <p>Vercel simplified deployment for modern developers and built a massive business.</p>
+            
+            <div class="highlight">
+                <h4>Vercel's Winning Strategy:</h4>
+                <ul>
+                    <li><strong>Developer Experience:</strong> Make complex simple</li>
+                    <li><strong>Modern Stack:</strong> Built for today's tools</li>
+                    <li><strong>Freemium Growth:</strong> Easy trial to paid conversion</li>
+                    <li><strong>Enterprise Upsell:</strong> Teams pay more</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Opportunity:</strong> Security is an even bigger pain point than deployment.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="onePasswordValuationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>1Password's $6.8B Valuation</h3>
+            <p>Password management became a massive market. Credential management is next.</p>
+            
+            <div class="highlight">
+                <h4>1Password's Market Lessons:</h4>
+                <ul>
+                    <li><strong>Security Sells:</strong> People pay for peace of mind</li>
+                    <li><strong>Recurring Revenue:</strong> SaaS model scales beautifully</li>
+                    <li><strong>Enterprise Growth:</strong> Teams drive highest value</li>
+                    <li><strong>Brand Trust:</strong> Security requires reputation</li>
+                </ul>
+            </div>
+            
+            <p><strong>Market Gap:</strong> 1Password serves consumers. We serve developers.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="pricingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$7 Monthly Per Developer</h3>
+            <p>Competitive pricing that's accessible to individual developers.</p>
+            
+            <div class="highlight">
+                <h4>Pricing Comparison:</h4>
+                <ul>
+                    <li><strong>Our Price:</strong> $7/month individual</li>
+                    <li><strong>1Password:</strong> $8/month (wrong tool)</li>
+                    <li><strong>HashiCorp Vault:</strong> $2/hour (enterprise only)</li>
+                    <li><strong>AWS Secrets:</strong> Complex usage pricing</li>
+                </ul>
+            </div>
+            
+            <p><strong>Value Prop:</strong> Cheaper than a Netflix subscription, prevents costly downtime.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="teamPlansModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$50 Team Plans (5-10 seats)</h3>
+            <p>Team plans drive higher revenue per customer with shared credential management.</p>
+            
+            <div class="highlight">
+                <h4>Team Plan Benefits:</h4>
+                <ul>
+                    <li><strong>Shared Vaults:</strong> Team credential access</li>
+                    <li><strong>Role-Based Access:</strong> Developer/admin permissions</li>
+                    <li><strong>Audit Logs:</strong> Track credential usage</li>
+                    <li><strong>Priority Support:</strong> Faster response times</li>
+                </ul>
+            </div>
+            
+            <p><strong>Expansion Revenue:</strong> Individual users often become team plan champions.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="marginsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>85% Gross Margins</h3>
+            <p>Software-based security solutions have excellent unit economics.</p>
+            
+            <div class="highlight">
+                <h4>Cost Structure:</h4>
+                <ul>
+                    <li><strong>Infrastructure:</strong> $0.50 per user/month</li>
+                    <li><strong>Security Audits:</strong> Annual fixed cost</li>
+                    <li><strong>Support:</strong> Scales with automation</li>
+                    <li><strong>Development:</strong> Fixed cost across user base</li>
+                </ul>
+            </div>
+            
+            <p><strong>Benchmark:</strong> SaaS security companies typically achieve 80-90% gross margins.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="year1Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 1: $840K ARR</h3>
+            <p>Conservative growth target based on comparable SaaS companies.</p>
+            
+            <div class="highlight">
+                <h4>Year 1 Metrics:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 10,000 paying customers</li>
+                    <li><strong>ARPU:</strong> $84/year average</li>
+                    <li><strong>Churn:</strong> 5% monthly (improving)</li>
+                    <li><strong>Growth:</strong> 20% month-over-month</li>
+                </ul>
+            </div>
+            
+            <p><strong>Growth Strategy:</strong> Freemium model with viral sharing features drives organic growth.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="year2Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 2: $3.4M ARR</h3>
+            <p>Scaling phase with product-market fit established.</p>
+            
+            <div class="highlight">
+                <h4>Year 2 Expansion:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 40,000 paying customers</li>
+                    <li><strong>Team Plans:</strong> 30% of revenue</li>
+                    <li><strong>Partnerships:</strong> Replit, Vercel integrations</li>
+                    <li><strong>Enterprise:</strong> First enterprise pilots</li>
+                </ul>
+            </div>
+            
+            <p><strong>Key Milestone:</strong> Break-even achieved, strong unit economics proven.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="year3Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 3: $8.4M ARR</h3>
+            <p>Market leadership position in developer credential management.</p>
+            
+            <div class="highlight">
+                <h4>Year 3 Achievements:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 100,000 paying customers</li>
+                    <li><strong>Enterprise:</strong> 40% of revenue</li>
+                    <li><strong>International:</strong> EU and Asian markets</li>
+                    <li><strong>Platform:</strong> API ecosystem developed</li>
+                </ul>
+            </div>
+            
+            <p><strong>Exit Opportunity:</strong> Strategic acquisition interest from major cloud providers.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="year5Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 5: $21M ARR</h3>
+            <p>Dominant position in developer security tools market.</p>
+            
+            <div class="highlight">
+                <h4>Year 5 Scale:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 250,000 paying customers</li>
+                    <li><strong>Enterprise:</strong> Fortune 500 customers</li>
+                    <li><strong>Product Suite:</strong> Full DevSecOps platform</li>
+                    <li><strong>Valuation:</strong> $300M+ potential</li>
+                </ul>
+            </div>
+            
+            <p><strong>Strategic Options:</strong> IPO readiness or strategic exit to major tech company.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="replitTargetModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Conservative 0.4% Penetration</h3>
+            <p>Our revenue projections assume capturing just 0.4% of Replit's user base.</p>
+            
+            <div class="highlight">
+                <h4>Penetration Analysis:</h4>
+                <ul>
+                    <li><strong>Total Replit Users:</strong> 25 million</li>
+                    <li><strong>Our Target (0.4%):</strong> 100,000 users</li>
+                    <li><strong>Revenue at $84 ARPU:</strong> $8.4M ARR</li>
+                    <li><strong>Market Share:</strong> Tiny slice of huge market</li>
+                </ul>
+            </div>
+            
+            <p><strong>Conservative Estimate:</strong> Even 1% penetration would generate $21M ARR.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="digitalAdsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$150K Digital Ads Budget</h3>
+            <p>Targeted advertising where Gen Z developers spend their time.</p>
+            
+            <div class="highlight">
+                <h4>Ad Spend Breakdown:</h4>
+                <ul>
+                    <li><strong>YouTube (40%):</strong> Coding tutorial sponsorships</li>
+                    <li><strong>TikTok (30%):</strong> Developer content creators</li>
+                    <li><strong>Twitter (20%):</strong> Developer community hashtags</li>
+                    <li><strong>Reddit (10%):</strong> Programming subreddits</li>
+                </ul>
+            </div>
+            
+            <p><strong>Target CAC:</strong> $15 per customer acquisition with 85% gross margins.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="influencersModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$60K Coding Influencers</h3>
+            <p>Partner with trusted voices in the developer community.</p>
+            
+            <div class="highlight">
+                <h4>Influencer Strategy:</h4>
+                <ul>
+                    <li><strong>Tier 1 (20K):</strong> 1-2 major coding YouTubers</li>
+                    <li><strong>Tier 2 (25K):</strong> 5-8 medium TikTok creators</li>
+                    <li><strong>Tier 3 (15K):</strong> 10-15 micro-influencers</li>
+                </ul>
+            </div>
+            
+            <p><strong>Content Focus:</strong> Real scenarios where Credi-Vault saves projects from credential failures.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="partnershipsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$100K Platform Partnerships</h3>
+            <p>Deep integrations with platforms where our users already work.</p>
+            
+            <div class="highlight">
+                <h4>Partnership Targets:</h4>
+                <ul>
+                    <li><strong>Replit:</strong> Native credential management</li>
+                    <li><strong>Vercel:</strong> Deployment-time secret injection</li>
+                    <li><strong>Netlify:</strong> Build process integration</li>
+                    <li><strong>GitHub:</strong> Actions and Codespaces support</li>
+                </ul>
+            </div>
+            
+            <p><strong>Revenue Share:</strong> 10-15% to partners, 100x user acquisition efficiency.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="hackathonsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$90K Hackathons & Content</h3>
+            <p>Sponsor events and create educational content to build brand awareness.</p>
+            
+            <div class="highlight">
+                <h4>Community Investment:</h4>
+                <ul>
+                    <li><strong>Hackathon Sponsorships (50K):</strong> 20+ events</li>
+                    <li><strong>Educational Content (25K):</strong> Tutorials, guides</li>
+                    <li><strong>Developer Events (15K):</strong> Meetups, conferences</li>
+                </ul>
+            </div>
+            
+            <p><strong>Long-term Value:</strong> Build trust and brand recognition in developer community.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="freemiumModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Freemium Model Strategy</h3>
+            <p>Remove barriers to adoption with a generous free tier.</p>
+            
+            <div class="highlight">
+                <h4>Free Tier Features:</h4>
+                <ul>
+                    <li><strong>1 API Credential:</strong> Enough to solve real pain</li>
+                    <li><strong>Basic Auto-Rotation:</strong> Core value proposition</li>
+                    <li><strong>Mobile App Access:</strong> Full UX experience</li>
+                    <li><strong>Community Support:</strong> Discord, docs, tutorials</li>
+                </ul>
+            </div>
+            
+            <p><strong>Conversion Strategy:</strong> When users hit the 1-credential limit, they're already hooked.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="creatorContentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Creator Content Strategy</h3>
+            <p>Authentic content showing real-world problem solving.</p>
+            
+            <div class="highlight">
+                <h4>Content Themes:</h4>
+                <ul>
+                    <li><strong>"My App Broke" Stories:</strong> Credential failures</li>
+                    <li><strong>"How I Fixed It":</strong> Credi-Vault solutions</li>
+                    <li><strong>"Build With Me":</strong> Live coding sessions</li>
+                    <li><strong>"Dev Life Hacks":</strong> Productivity tips</li>
+                </ul>
+            </div>
+            
+            <p><strong>Authenticity Key:</strong> Creators genuinely use and love the product.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="aiSafetyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>AI Safety Messaging</h3>
+            <p>It's dangerous to put your credentials, passwords, and API keys into AI agents where they can be kept in chat records.</p>
+            
+            <div class="highlight">
+                <h4>AI Security Risks:</h4>
+                <ul>
+                    <li><strong>Chat Logs:</strong> Credentials stored in conversation history</li>
+                    <li><strong>Code Generation:</strong> Keys accidentally included in generated code</li>
+                    <li><strong>Data Retention:</strong> No control over how long AI systems store your secrets</li>
+                    <li><strong>Human Error:</strong> Easy to forget credentials are in chat</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Solution:</strong> Keep credentials secure and separate from AI workflows while still enabling seamless development.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="mvpCostModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$150K Minimum Viable Product</h3>
+            <p>Lean but secure initial product to validate market demand.</p>
+            
+            <div class="highlight">
+                <h4>MVP Scope:</h4>
+                <ul>
+                    <li><strong>Core Storage:</strong> Encrypted credential vault</li>
+                    <li><strong>Auto-Rotation:</strong> Basic API key rotation</li>
+                    <li><strong>Mobile App:</strong> iOS and Android native</li>
+                    <li><strong>SDK:</strong> Simple integration library</li>
+                    <li><strong>Security Audit:</strong> Third-party validation</li>
+                </ul>
+            </div>
+            
+            <p><strong>Timeline:</strong> 5 months with 3-person engineering team.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="operatingCostModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$8K Monthly Operating Costs</h3>
+            <p>Lean operations focused on product and growth.</p>
+            
+            <div class="highlight">
+                <h4>Monthly Breakdown:</h4>
+                <ul>
+                    <li><strong>Infrastructure:</strong> $2K (AWS, security)</li>
+                    <li><strong>Tools & Services:</strong> $1K (analytics, support)</li>
+                    <li><strong>Legal & Compliance:</strong> $2K (security reviews)</li>
+                    <li><strong>Marketing Tools:</strong> $3K (ads, automation)</li>
+                </ul>
+            </div>
+            
+            <p><strong>Break-even:</strong> 150 paying customers covers all operating costs.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="profitabilityModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>18 Months Path to Profitability</h3>
+            <p>Conservative timeline based on comparable SaaS company trajectories.</p>
+            
+            <div class="highlight">
+                <h4>Profitability Milestones:</h4>
+                <ul>
+                    <li><strong>Month 6:</strong> 1,000 users, 50% cost coverage</li>
+                    <li><strong>Month 12:</strong> 5,000 users, 90% cost coverage</li>
+                    <li><strong>Month 18:</strong> 10,000 users, profitable</li>
+                    <li><strong>Month 24:</strong> 25,000 users, strong margins</li>
+                </ul>
+            </div>
+            
+            <p><strong>Risk Mitigation:</strong> Conservative estimates with proven market demand.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="developmentFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$600K Development</h3>
+            <p>Building a secure, scalable credential management platform.</p>
+            
+            <div class="highlight">
+                <h4>Development Breakdown:</h4>
+                <ul>
+                    <li><strong>Core Platform:</strong> $300K - Secure vault, encryption</li>
+                    <li><strong>Mobile Apps:</strong> $150K - iOS and Android native</li>
+                    <li><strong>Integrations:</strong> $100K - Replit, Vercel, GitHub</li>
+                    <li><strong>Security Audit:</strong> $50K - Third-party validation</li>
+                </ul>
+            </div>
+            
+            <p><strong>Timeline:</strong> 12 months to production-ready platform.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="marketingFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$300K Marketing</h3>
+            <p>Targeted growth strategy to reach Gen Z developers.</p>
+            
+            <div class="highlight">
+                <h4>Marketing Breakdown:</h4>
+                <ul>
+                    <li><strong>Digital Ads:</strong> $120K - YouTube, TikTok, Twitter</li>
+                    <li><strong>Influencer Partnerships:</strong> $80K - Coding creators</li>
+                    <li><strong>Content Creation:</strong> $60K - Educational materials</li>
+                    <li><strong>Events & Hackathons:</strong> $40K - Community building</li>
+                </ul>
+            </div>
+            
+            <p><strong>Goal:</strong> Acquire 10,000 paying customers in Year 1.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="teamFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$400K Team</h3>
+            <p>Hiring core team to execute on vision.</p>
+            
+            <div class="highlight">
+                <h4>Team Investment:</h4>
+                <ul>
+                    <li><strong>CEO/Founder:</strong> $120K - Vision, funding, partnerships</li>
+                    <li><strong>Full Stack Engineers (2):</strong> $200K - Platform development</li>
+                    <li><strong>Mobile Designer:</strong> $80K - Mobile-first UX/UI</li>
+                    <li><strong>Growth Marketer:</strong> $0K - Equity-based initially</li>
+                </ul>
+            </div>
+            
+            <p><strong>Strategy:</strong> Small, focused team with high equity alignment.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="infrastructureFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$200K Infrastructure</h3>
+            <p>Secure, scalable infrastructure for credential management.</p>
+            
+            <div class="highlight">
+                <h4>Infrastructure Costs:</h4>
+                <ul>
+                    <li><strong>Cloud Services:</strong> $120K - AWS/Azure secure hosting</li>
+                    <li><strong>Security Tools:</strong> $40K - Monitoring, compliance</li>
+                    <li><strong>Development Tools:</strong> $25K - CI/CD, testing</li>
+                    <li><strong>Legal & Compliance:</strong> $15K - Security certifications</li>
+                </ul>
+            </div>
+            
+            <p><strong>Focus:</strong> Enterprise-grade security from day one.</p>
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Math Assumptions Modal -->
+    <div id="mathAssumptionsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>The Math Behind Our Numbers</h3>
+            <p>Here's the complete breakdown of how we calculate your projected returns:</p>
+            
+            <div class="highlight">
+                <h4>Company Valuation Method:</h4>
+                <p><strong>Revenue Multiple Approach:</strong> We value the company based on annual recurring revenue (ARR) multiplied by industry-standard valuation multiples.</p>
+                <ul>
+                    <li><strong>Conservative Scenario:</strong> 1.6x revenue multiple</li>
+                    <li><strong>Medium Scenario:</strong> 2.0x revenue multiple</li>
+                    <li><strong>Aggressive Scenario:</strong> 2.0x revenue multiple</li>
+                </ul>
+                <p><strong>Why these multiples?</strong> SaaS companies typically trade between 1-10x revenue depending on growth rate, profitability, and market conditions. Our multiples reflect realistic expectations for a growing credential management platform.</p>
+            </div>
+            
+            <div class="highlight">
+                <h4>Your Equity Percentage:</h4>
+                <p><strong>Formula:</strong> (Your Investment ÷ $1.5M Total Round) × 20% Total Equity</p>
+                <ul>
+                    <li>$100K investment = 1.33% company ownership</li>
+                    <li>$500K investment = 6.67% company ownership</li>
+                    <li>$1.5M investment = 20% company ownership</li>
+                </ul>
+                <p>The seed round allocates 20% total equity to all investors. Your percentage depends on how much of the $1.5M round you invest.</p>
+            </div>
+            
+            <div class="highlight">
+                <h4>Cumulative Profits (Dividend Distributions):</h4>
+                <p><strong>Key Assumptions:</strong></p>
+                <ul>
+                    <li><strong>Year 1:</strong> $0 distributions (reinvestment phase)</li>
+                    <li><strong>Years 2+:</strong> Company begins distributing profits to investors</li>
+                    <li><strong>Net Profit Margin:</strong> 25% of revenue (industry standard for mature SaaS)</li>
+                    <li><strong>Distribution Rates by Scenario:</strong>
+                        <ul>
+                            <li>Conservative: 15% of net profits distributed to investors</li>
+                            <li>Medium: 20% of net profits distributed to investors</li>
+                            <li>Aggressive: 25% of net profits distributed to investors</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>Calculation:</strong> Annual Revenue × 25% profit margin × Distribution rate × Your equity percentage</p>
+            </div>
+            
+            <div class="highlight">
+                <h4>Growth Scenarios Explained:</h4>
+                <ul>
+                    <li><strong>Conservative:</strong> Steady growth to 100K-250K users over 3-7 years</li>
+                    <li><strong>Medium:</strong> Strong market penetration reaching 200K-380K users</li>
+                    <li><strong>Aggressive:</strong> Market leadership position with 350K-600K users</li>
+                </ul>
+                <p>All scenarios assume $84 average revenue per user (ARPU) annually, based on our $7/month pricing model.</p>
+            </div>
+            
+            <div class="highlight">
+                <h4>Market Comparables:</h4>
+                <p><strong>Similar SaaS Company Valuations:</strong></p>
+                <ul>
+                    <li>1Password: $6.8B valuation (password management)</li>
+                    <li>HashiCorp: $5.1B valuation (developer tools)</li>
+                    <li>Auth0: $6.5B acquisition (authentication)</li>
+                    <li>GitLab: 8-12x revenue multiple (developer platform)</li>
+                </ul>
+                <p>Our projections use conservative multiples relative to these established security and developer tool companies.</p>
+            </div>
+            
+            <div class="highlight">
+                <h4>Key Risk Factors:</h4>
+                <ul>
+                    <li><strong>Market Risk:</strong> Slower adoption than projected</li>
+                    <li><strong>Competition:</strong> Large players entering the market</li>
+                    <li><strong>Execution Risk:</strong> Product development or scaling challenges</li>
+                    <li><strong>Economic Risk:</strong> Market downturns affecting valuations</li>
+                    <li><strong>Liquidity Risk:</strong> No guaranteed exit timeline or method</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h4>Important Notes:</h4>
+                <ul>
+                    <li>All projections are estimates based on market research and comparable companies</li>
+                    <li>Actual results may vary significantly from these projections</li>
+                    <li>Past performance of similar companies does not guarantee future results</li>
+                    <li>Investment returns depend on successful execution of business plan</li>
+                    <li>No guarantee of dividend distributions or exit opportunities</li>
+                </ul>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                <strong>This calculator provides estimated returns based on our business projections. All investments involve risk and potential for loss.</strong>
+            </p>
+            
+            <button class="modal-close-btn" onclick="closeCurrentModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function closeCurrentModal() {
+            const openModal = document.querySelector('.modal.show');
+            if (openModal) {
+                openModal.classList.remove('show');
+                openModal.classList.remove('mobile-active');
+                setTimeout(() => {
+                    openModal.style.display = 'none';
+                    if (!scrollBlocked) {
+                        document.body.style.overflow = 'auto';
+                    }
+                }, 400);
+            }
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function calculateMainROI() {
+            const scenario = document.getElementById('mainGrowthScenario').value;
+            const term = parseInt(document.getElementById('mainInvestmentTerm').value);
+            const amount = parseInt(document.getElementById('mainInvestmentAmount').value);
+            
+            // Check if all selections are made
+            if (!scenario || !term || !amount) {
+                document.getElementById('mainProjectionResults').style.display = 'none';
+                document.getElementById('mainSelectionsRequired').style.display = 'block';
+                return;
+            }
+            
+            // Hide instructions and show results
+            document.getElementById('mainSelectionsRequired').style.display = 'none';
+            document.getElementById('mainProjectionResults').style.display = 'block';
+            
+            // Calculate based on scenario and term
+            let users, revenue, valuation, arpu = 84;
+            
+            // Define scenarios
+            const scenarios = {
+                conservative: { 3: {users: 100000, revenue: 8.4, valuation: 13.5}, 5: {users: 180000, revenue: 15.1, valuation: 24.2}, 7: {users: 250000, revenue: 21.0, valuation: 42.0} },
+                medium: { 3: {users: 200000, revenue: 16.8, valuation: 27.0}, 5: {users: 280000, revenue: 23.5, valuation: 47.0}, 7: {users: 380000, revenue: 31.9, valuation: 63.8} },
+                aggressive: { 3: {users: 350000, revenue: 29.4, valuation: 58.8}, 5: {users: 450000, revenue: 37.8, valuation: 75.6}, 7: {users: 600000, revenue: 50.4, valuation: 100.8} }
+            };
+            
+            const projections = scenarios[scenario][term];
+            users = projections.users;
+            revenue = projections.revenue;
+            valuation = projections.valuation;
+            
+            // Calculate investor returns
+            const totalFunding = 1500000; // $1.5M round
+            const equityPercent = 20; // 20% equity
+            const investorEquityPercent = (amount / totalFunding) * equityPercent;
+            
+            const equityValue = (investorEquityPercent / 100) * valuation * 1000000; // Convert to dollars
+            
+            // Determine revenue multiple based on scenario
+            let revenueMultiple;
+            if (scenario === 'conservative') {
+                revenueMultiple = 1.6;
+            } else if (scenario === 'medium') {
+                revenueMultiple = 2.0;
+            } else { // aggressive
+                revenueMultiple = 2.0;
+            }
+            
+            // Calculate cumulative profits (15-25% distribution rate based on scenario)
+            let distributionRate = scenario === 'conservative' ? 0.15 : scenario === 'medium' ? 0.20 : 0.25;
+            let yearlyProfits = [];
+            
+            for (let year = 1; year <= term; year++) {
+                if (year === 1) {
+                    yearlyProfits.push(0); // Reinvesting
+                } else {
+                    const yearRevenue = revenue * (year / term) * 1000000; // Proportional revenue growth
+                    const yearProfit = yearRevenue * 0.25; // 25% profit margin
+                    yearlyProfits.push(yearProfit * distributionRate * (investorEquityPercent / 100));
+                }
+            }
+            
+            const cumulativeProfits = yearlyProfits.reduce((sum, profit) => sum + profit, 0);
+            const totalReturn = cumulativeProfits + equityValue;
+            const roiMultiple = totalReturn / amount;
+            
+            // Update display
+            document.getElementById('mainProjectedUsers').textContent = users.toLocaleString();
+            document.getElementById('mainProjectedARPU').textContent = arpu;
+            document.getElementById('mainProjectedRevenue').textContent = revenue.toFixed(1);
+            document.getElementById('mainProjectedValuation').textContent = valuation.toFixed(0);
+            document.getElementById('mainRevenueMultiple').textContent = revenueMultiple.toFixed(1) + 'x';
+            document.getElementById('mainEquityPercentage').textContent = investorEquityPercent.toFixed(2);
+            document.getElementById('mainProjectedProfits').textContent = formatCurrency(cumulativeProfits);
+            document.getElementById('mainProjectedEquity').textContent = formatCurrency(equityValue);
+            document.getElementById('mainProjectedTotal').textContent = formatCurrency(totalReturn);
+            document.getElementById('mainProjectedMultiple').textContent = roiMultiple.toFixed(1) + 'x';
+        }
+
+        // Responsive detection and mobile-optimized script
+        
+        // Device detection
+        const isMobile = window.innerWidth <= 768;
+        const isTablet = window.innerWidth > 768 && window.innerWidth <= 1024;
+        const isDesktop = window.innerWidth > 1024;
+        
+        // Passive event listeners for better scroll performance
+        const passiveOptions = { passive: true };
+        
+        // Disclaimer enforcement variables
+        let disclaimerClicked = false;
+        let scrollBlocked = false;
+        let firstSlideHeight = 0;
+        
+        // Modal management with device-specific optimizations
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modal.style.display = "block";
+            document.body.style.overflow = 'hidden';
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                modal.classList.add('show');
+            });
+            
+            // Focus management for accessibility
+            const firstFocusable = modal.querySelector('.close');
+            if (firstFocusable) firstFocusable.focus();
+            
+            // Add device-specific class for enhanced styling
+            if (isMobile) {
+                modal.classList.add('mobile-active');
+            }
+            
+            // If disclaimer modal is opened, mark as clicked
+            if (modalId === 'disclaimerModal') {
+                disclaimerClicked = true;
+                const disclaimerBtn = document.querySelector('.disclaimer-btn');
+                if (disclaimerBtn) {
+                    disclaimerBtn.classList.remove('enlarged');
+                    disclaimerBtn.classList.add('clicked');
+                }
+                // Hide scroll blocker
+                const scrollBlocker = document.getElementById('scrollBlocker');
+                if (scrollBlocker) {
+                    scrollBlocker.classList.remove('active');
+                }
+                // Re-enable scrolling
+                document.body.style.overflow = 'auto';
+                scrollBlocked = false;
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modal.classList.remove('show');
+            modal.classList.remove('mobile-active');
+            
+            // Wait for animation to complete before hiding
+            setTimeout(() => {
+                modal.style.display = "none";
+                if (!scrollBlocked) {
+                    document.body.style.overflow = 'auto';
+                }
+            }, 400);
+        }
+
+        // Scroll detection and disclaimer enforcement
+        function initScrollProtection() {
+            const firstSlide = document.querySelector('.slide');
+            if (firstSlide) {
+                firstSlideHeight = firstSlide.offsetHeight;
+            }
+            
+            window.addEventListener('scroll', function() {
+                if (!disclaimerClicked && window.scrollY > firstSlideHeight * 0.8) {
+                    if (!scrollBlocked) {
+                        // Block further scrolling
+                        scrollBlocked = true;
+                        document.body.style.overflow = 'hidden';
+                        
+                        // Show scroll blocker
+                        const scrollBlocker = document.getElementById('scrollBlocker');
+                        if (scrollBlocker) {
+                            scrollBlocker.classList.add('active');
+                        }
+                        
+                        // Enlarge disclaimer button
+                        const disclaimerBtn = document.querySelector('.disclaimer-btn');
+                        if (disclaimerBtn) {
+                            disclaimerBtn.classList.add('enlarged');
+                        }
+                        
+                        // Scroll back to first slide
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            }, passiveOptions);
+        }
+
+        // Enhanced touch event handling for better UX
+        function addTouchFeedback() {
+            const touchElements = document.querySelectorAll('.stat-card, .market-visual, .feature-item, .problem-card, .solution-card, .seed-round-card, .invest-button, .disclaimer-btn, .contact-card');
+            
+            touchElements.forEach(element => {
+                // Device-specific touch handling
+                if (isMobile) {
+                    // Mobile touch events
+                    element.addEventListener('touchstart', function(e) {
+                        if (this.classList.contains('disclaimer-btn') && this.classList.contains('enlarged')) {
+                            return;
+                        }
+                        
+                        const isStatCard = this.classList.contains('stat-card') || this.classList.contains('market-visual');
+                        const liftAmount = isStatCard ? '-5px' : '-3px';
+                        const scaleAmount = isStatCard ? '1.02' : '1.01';
+                        
+                        this.style.transform = `translateY(${liftAmount}) scale(${scaleAmount})`;
+                        this.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease';
+                        this.style.opacity = '0.7';
+                        
+                        // Enhanced glow effect
+                        if (isStatCard) {
+                            this.style.boxShadow = '0 0 25px rgba(100, 181, 246, 0.6), 0 10px 30px rgba(100, 181, 246, 0.3)';
+                        } else {
+                            this.style.boxShadow = '0 0 20px rgba(100, 181, 246, 0.4), 0 8px 25px rgba(100, 181, 246, 0.2)';
+                        }
+                    }, passiveOptions);
+                    
+                    // Remove feedback on touch end
+                    element.addEventListener('touchend', function(e) {
+                        if (this.classList.contains('disclaimer-btn') && this.classList.contains('enlarged')) {
+                            return;
+                        }
+                        
+                        this.style.transform = '';
+                        this.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease';
+                        this.style.opacity = '';
+                        this.style.boxShadow = '';
+                    }, passiveOptions);
+                    
+                    // Clean up on touch cancel
+                    element.addEventListener('touchcancel', function(e) {
+                        if (this.classList.contains('disclaimer-btn') && this.classList.contains('enlarged')) {
+                            return;
+                        }
+                        
+                        this.style.transform = '';
+                        this.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease';
+                        this.style.opacity = '';
+                        this.style.boxShadow = '';
+                    }, passiveOptions);
+                } else {
+                    // Desktop hover events
+                    element.addEventListener('mouseenter', function(e) {
+                        if (this.classList.contains('disclaimer-btn') && this.classList.contains('enlarged')) {
+                            return;
+                        }
+                        
+                        const isStatCard = this.classList.contains('stat-card') || this.classList.contains('market-visual');
+                        const liftAmount = isStatCard ? '-5px' : '-3px';
+                        const scaleAmount = isStatCard ? '1.02' : '1.01';
+                        
+                        this.style.transform = `translateY(${liftAmount}) scale(${scaleAmount})`;
+                        
+                        if (isStatCard) {
+                            this.style.boxShadow = '0 0 25px rgba(100, 181, 246, 0.6), 0 15px 35px rgba(100, 181, 246, 0.3)';
+                        } else {
+                            this.style.boxShadow = '0 0 20px rgba(100, 181, 246, 0.4), 0 8px 25px rgba(100, 181, 246, 0.2)';
+                        }
+                    });
+                    
+                    element.addEventListener('mouseleave', function(e) {
+                        if (this.classList.contains('disclaimer-btn') && this.classList.contains('enlarged')) {
+                            return;
+                        }
+                        
+                        this.style.transform = '';
+                        this.style.boxShadow = '';
+                    });
+                }
+                
+                // Add click handler for better compatibility
+                element.addEventListener('click', function(e) {
+                    // Ensure the onclick attribute works
+                    const onclickAttr = this.getAttribute('onclick');
+                    if (onclickAttr && onclickAttr.includes('openModal')) {
+                        const modalId = onclickAttr.match(/openModal\('([^']+)'\)/);
+                        if (modalId && modalId[1]) {
+                            openModal(modalId[1]);
+                        }
+                    }
+                });
+            });
+        }
+
+        // Enhanced modal event handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all functionality
+            initScrollProtection();
+            addTouchFeedback();
+            
+            // Close modal when clicking the X
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('close')) {
+                    const modal = event.target.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('show');
+                        modal.classList.remove('mobile-active');
+                        setTimeout(() => {
+                            modal.style.display = 'none';
+                            if (!scrollBlocked) {
+                                document.body.style.overflow = 'auto';
+                            }
+                        }, 400);
+                    }
+                }
+            });
+
+            // Close modal when clicking outside content area
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.classList.remove('show');
+                    event.target.classList.remove('mobile-active');
+                    setTimeout(() => {
+                        event.target.style.display = 'none';
+                        if (!scrollBlocked) {
+                            document.body.style.overflow = 'auto';
+                        }
+                    }, 400);
+                }
+            });
+
+            // Enhanced touch events for modal closing on mobile
+            if (isMobile) {
+                document.addEventListener('touchstart', function(event) {
+                    if (event.target.classList.contains('close')) {
+                        event.preventDefault();
+                        const modal = event.target.closest('.modal');
+                        if (modal) {
+                            modal.classList.remove('show');
+                            modal.classList.remove('mobile-active');
+                            setTimeout(() => {
+                                modal.style.display = 'none';
+                                if (!scrollBlocked) {
+                                    document.body.style.overflow = 'auto';
+                                }
+                            }, 400);
+                        }
+                    }
+                }, passiveOptions);
+
+                document.addEventListener('touchstart', function(event) {
+                    if (event.target.classList.contains('modal')) {
+                        event.target.classList.remove('show');
+                        event.target.classList.remove('mobile-active');
+                        setTimeout(() => {
+                            event.target.style.display = 'none';
+                            if (!scrollBlocked) {
+                                document.body.style.overflow = 'auto';
+                            }
+                        }, 400);
+                    }
+                }, passiveOptions);
+            }
+
+            // Handle window resize for responsive adjustments
+            window.addEventListener('resize', function() {
+                // Recalculate first slide height on resize
+                const firstSlide = document.querySelector('.slide');
+                if (firstSlide) {
+                    firstSlideHeight = firstSlide.offsetHeight;
+                }
+            }, passiveOptions);
+        });
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const openModal = document.querySelector('.modal.show');
+                if (openModal) {
+                    openModal.classList.remove('show');
+                    openModal.classList.remove('mobile-active');
+                    setTimeout(() => {
+                        openModal.style.display = 'none';
+                        if (!scrollBlocked) {
+                            document.body.style.overflow = 'auto';
+                        }
+                    }, 400);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

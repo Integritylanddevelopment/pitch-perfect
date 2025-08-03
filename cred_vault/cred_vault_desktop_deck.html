@@ -1,0 +1,3343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Cred-Vault Investor Deck - Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.4;
+            background: #0a0e27;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .deck-container {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .slide {
+            background: #1a1f36;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            min-height: auto;
+            position: relative;
+            border: 1px solid #2d3748;
+            color: #e3e8ee;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 50%, #1a202c 100%);
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Largest text for Investment Opportunity */
+        .investment-title {
+            font-size: 3rem;
+            color: #ffffff !important;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: uppercase;
+            line-height: 1.1;
+            position: relative;
+            z-index: 10;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #ffffff !important;
+            background-clip: unset !important;
+            text-shadow: none !important;
+        }
+
+        /* Disclaimer button */
+        .disclaimer-btn {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            border: none;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            color: #64b5f6;
+            font-weight: 600;
+            font-size: 0.6rem;
+            line-height: 1.2;
+            width: 60px;
+        }
+
+        /* Plain disclaimer modal */
+        .disclaimer-modal .modal-content {
+            background: #ffffff;
+            color: #000000;
+            padding: 30px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        .disclaimer-modal h3 {
+            color: #000000;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .disclaimer-modal p {
+            color: #000000;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        /* Seed round card */
+        .seed-round-card {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-bottom: 20px;
+        }
+
+        .seed-round-card:hover,
+        .seed-round-card:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+            opacity: 0.7;
+        }
+
+        /* Use of funds title larger */
+        .use-of-funds-title {
+            font-size: 1.75rem;
+            margin-bottom: 15px; 
+            text-align: center;
+            color: #64b5f6;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+        .investment-title {
+            font-size: 4rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 800;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: 2px;
+            text-align: center;
+            text-transform: uppercase;
+            line-height: 1.1;
+            text-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.8),
+                0 0 60px rgba(255, 255, 255, 0.6),
+                0 0 90px rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+            color: #e3e8ee;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, 
+                #86efac 0%, 
+                #34d399 25%, 
+                #10b981 50%, 
+                #34d399 75%, 
+                #86efac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            text-transform: uppercase;
+            line-height: 1.1;
+            text-shadow: 
+                0 0 20px rgba(134, 239, 172, 0.8),
+                0 0 40px rgba(134, 239, 172, 0.6),
+                0 0 60px rgba(134, 239, 172, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #e3e8ee;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(100, 181, 246, 0.6);
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #64b5f6;
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .hero-tagline {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-line-1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-line-2 {
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: "Satoshi", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #ffffff;
+            line-height: 1.3;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero background for multiple slides */
+        .slide-with-hero-bg {
+            position: relative;
+        }
+
+        .slide-with-hero-bg .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.3;
+            overflow: hidden;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-with-hero-bg .hero-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-with-hero-bg .stats-grid {
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide-with-hero-bg h2 {
+            position: relative;
+            z-index: 10;
+        }
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.6;
+            overflow: hidden;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 0px;
+        }
+
+        .hero-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main rounded container */
+        .hero-main-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, #0f1a35, #0a1428);
+            border-radius: 40px;
+            border: 4px solid #64b5f6;
+            box-shadow: 
+                0 0 30px rgba(100, 181, 246, 0.4),
+                inset 0 0 20px rgba(100, 181, 246, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: heroMainPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes heroMainPulse {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(100, 181, 246, 0.4), inset 0 0 20px rgba(100, 181, 246, 0.1);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(100, 181, 246, 0.6), inset 0 0 30px rgba(100, 181, 246, 0.2);
+                transform: scale(1.05);
+            }
+        }
+
+        /* Inner rounded container */
+        .hero-inner-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1a2850, #0f1a35);
+            border-radius: 25px;
+            border: 3px solid rgba(100, 181, 246, 0.8);
+            box-shadow: 
+                0 0 20px rgba(100, 181, 246, 0.3),
+                inset 0 0 15px rgba(100, 181, 246, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Central dial */
+        .hero-central-dial {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #0f1a35, #0a1428);
+            border-radius: 50%;
+            border: 2px solid #64b5f6;
+            box-shadow: 
+                0 0 15px rgba(100, 181, 246, 0.4),
+                inset 0 0 10px rgba(100, 181, 246, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-dial-center {
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #64b5f6, #4a90e2);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(100, 181, 246, 0.8);
+            animation: dialGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes dialGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(100, 181, 246, 0.8); }
+            50% { box-shadow: 0 0 20px rgba(100, 181, 246, 1); }
+        }
+
+        /* Outer ring */
+        .hero-outer-ring {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 3px solid rgba(100, 181, 246, 0.5);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: ringRotate 20s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Floating elements */
+        .hero-floating-element {
+            position: absolute;
+            color: #64b5f6;
+            animation: floatingBob 3s ease-in-out infinite;
+        }
+
+        @keyframes floatingBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Keys */
+        .hero-key {
+            width: 12px;
+            height: 12px;
+            background: #64b5f6;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .hero-key::after {
+            content: '';
+            position: absolute;
+            right: -4px;
+            top: 4px;
+            width: 6px;
+            height: 4px;
+            background: #64b5f6;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Diamond shapes */
+        .hero-diamond {
+            width: 10px;
+            height: 10px;
+            background: #64b5f6;
+            border-radius: 2px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-diamond::after {
+            content: '';
+            width: 3px;
+            height: 3px;
+            background: #0f1a35;
+            border-radius: 50%;
+        }
+
+        /* Small dots */
+        .hero-dot {
+            width: 4px;
+            height: 4px;
+            background: #64b5f6;
+            border-radius: 50%;
+        }
+
+        .hero-dot-large {
+            width: 8px;
+            height: 8px;
+            background: #64b5f6;
+            border-radius: 50%;
+        }
+
+        /* Positioning for floating elements - mobile optimized */
+        .hero-element-1 { top: 30px; left: 60px; }
+        .hero-element-2 { top: 25px; left: 120px; }
+        .hero-element-3 { top: 35px; right: 50px; }
+        .hero-element-4 { top: 80px; right: 30px; }
+        .hero-element-5 { bottom: 80px; right: 40px; }
+        .hero-element-6 { bottom: 30px; right: 90px; }
+        .hero-element-7 { bottom: 25px; left: 110px; }
+        .hero-element-8 { bottom: 60px; left: 60px; }
+        .hero-element-9 { top: 120px; left: 30px; }
+        .hero-element-10 { top: 160px; right: 25px; }
+
+        /* Small particles */
+        .hero-particle {
+            width: 2px;
+            height: 2px;
+            background: #64b5f6;
+            border-radius: 50%;
+            position: absolute;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { opacity: 0.3; transform: translateY(0px); }
+            50% { opacity: 0.8; transform: translateY(-5px); }
+        }
+
+        .hero-particle-1 { top: 70px; left: 90px; animation-delay: 0s; }
+        .hero-particle-2 { top: 90px; right: 80px; animation-delay: 0.5s; }
+        .hero-particle-3 { bottom: 110px; left: 80px; animation-delay: 1s; }
+        .hero-particle-4 { bottom: 90px; right: 90px; animation-delay: 1.5s; }
+        .hero-particle-5 { top: 110px; left: 200px; animation-delay: 2s; }
+        .hero-particle-6 { bottom: 130px; right: 110px; animation-delay: 2.5s; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 30px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card:hover,
+        .stat-card:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+            opacity: 0.7;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #64b5f6;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #64b5f6;
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+
+        /* Problem cards */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .problem-card {
+            background: rgba(139, 69, 19, 0.2);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            color: #e3e8ee;
+            box-shadow: 
+                0 0 10px rgba(220, 38, 38, 0.2),
+                0 0 20px rgba(220, 38, 38, 0.4),
+                0 0 30px rgba(220, 38, 38, 0.3),
+                0 0 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .problem-card h3 {
+            color: #fca5a5;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .problem-card p {
+            font-size: 0.9rem;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .problem-card h3 {
+            color: #fca5a5;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .solution-card {
+            background: rgba(22, 101, 52, 0.3);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            color: #e3e8ee;
+            box-shadow: 
+                0 0 7px rgba(134, 239, 172, 0.2),
+                0 0 15px rgba(134, 239, 172, 0.15),
+                0 0 25px rgba(134, 239, 172, 0.1),
+                0 0 40px rgba(134, 239, 172, 0.05);
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            animation: solutionCardGlow 4s ease-in-out infinite;
+        }
+
+        .solution-card:hover,
+        .solution-card:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 12px rgba(134, 239, 172, 0.3),
+                0 0 25px rgba(134, 239, 172, 0.25),
+                0 0 40px rgba(134, 239, 172, 0.2),
+                0 0 60px rgba(134, 239, 172, 0.1);
+            border-color: rgba(34, 197, 94, 0.7);
+        }
+
+        @keyframes solutionCardGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 7px rgba(134, 239, 172, 0.2),
+                    0 0 15px rgba(134, 239, 172, 0.15),
+                    0 0 25px rgba(134, 239, 172, 0.1),
+                    0 0 40px rgba(134, 239, 172, 0.05);
+                border-color: rgba(34, 197, 94, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 0 12px rgba(134, 239, 172, 0.3),
+                    0 0 22px rgba(134, 239, 172, 0.2),
+                    0 0 35px rgba(134, 239, 172, 0.15),
+                    0 0 50px rgba(134, 239, 172, 0.1);
+                border-color: rgba(34, 197, 94, 0.6);
+            }
+        }
+
+        .solution-card h3 {
+            color: #86efac;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .solution-card p {
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .market-visual {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 50%, #1a202c 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: #e3e8ee;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid #2d3748;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+        }
+
+        .market-visual:hover,
+        .market-visual:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.5),
+                0 10px 30px rgba(100, 181, 246, 0.2);
+            opacity: 0.7;
+        }
+
+        .market-size {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #64b5f6;
+        }
+
+        .market-visual p {
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        /* Simplified before/after comparison for mobile */
+        .comparison-section {
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            margin-bottom: 20px;
+        }
+
+        .cli-demo, .mobile-demo {
+            background: #000;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.2;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cli-demo {
+            border: 1px solid #ff0000;
+            color: #ff0000;
+            box-shadow: 
+                0 0 10px rgba(220, 38, 38, 0.2),
+                0 0 20px rgba(220, 38, 38, 0.4),
+                0 0 30px rgba(220, 38, 38, 0.3),
+                0 0 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .mobile-demo {
+            border: 1px solid #86efac;
+            color: #86efac;
+            box-shadow: 0 0 10px rgba(134, 239, 172, 0.2);
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            font-family: inherit;
+            background: rgba(22, 101, 52, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Green Phone Styles */
+        .green-phone-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mobile-device {
+            position: relative;
+            width: 120px;
+            height: 200px;
+            background: linear-gradient(145deg, #1a202c, #2d3748, #1a202c);
+            border-radius: 20px;
+            border: 3px solid #86efac;
+            box-shadow: 
+                0 10px 30px rgba(134, 239, 172, 0.5),
+                0 0 40px rgba(134, 239, 172, 0.4),
+                0 0 60px rgba(134, 239, 172, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.1),
+                inset 0 0 15px rgba(134, 239, 172, 0.1);
+            animation: deviceGlow 4s ease-in-out infinite;
+        }
+
+        .device-speaker {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: #86efac;
+            border-radius: 2px;
+            box-shadow: 0 0 6px rgba(134, 239, 172, 0.6);
+        }
+
+        .device-screen {
+            position: absolute;
+            top: 18px;
+            left: 8px;
+            right: 8px;
+            bottom: 18px;
+            background: linear-gradient(135deg, #0a0f1c, #1a202c);
+            border-radius: 15px;
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            overflow: hidden;
+        }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 2px;
+            background: #86efac;
+            border-radius: 2px;
+            animation: indicatorPulse 3s ease-in-out infinite;
+        }
+
+        .security-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+        }
+
+        .vault-shield {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 35px;
+            background: linear-gradient(135deg, #86efac, #34d399, #10b981);
+            clip-path: polygon(50% 0%, 80% 20%, 80% 80%, 50% 100%, 20% 80%, 20% 20%);
+            animation: shieldPulse 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(134, 239, 172, 0.7);
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #1a202c;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .app-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+        }
+
+        .platform-icon {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: rgba(134, 239, 172, 0.2);
+            border: 1px solid #86efac;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: bold;
+            color: #86efac;
+            box-shadow: 0 0 10px rgba(134, 239, 172, 0.5);
+            animation: iconGlow 2s ease-in-out infinite;
+        }
+
+        .icon-ai {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbit1 12s linear infinite;
+        }
+
+        .icon-github {
+            top: 15%;
+            right: 0;
+            animation: orbit2 14s linear infinite;
+        }
+
+        .icon-replit {
+            bottom: 15%;
+            right: 0;
+            animation: orbit3 16s linear infinite;
+        }
+
+        .icon-vercel {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbit4 18s linear infinite;
+        }
+
+        .icon-claude {
+            bottom: 15%;
+            left: 0;
+            animation: orbit5 10s linear infinite;
+        }
+
+        .icon-api {
+            top: 15%;
+            left: 0;
+            animation: orbit6 15s linear infinite;
+        }
+
+        .security-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            border-radius: 50%;
+            animation: ringExpand 5s ease-in-out infinite;
+        }
+
+        .ring-inner {
+            width: 65px;
+            height: 65px;
+            animation-delay: 0s;
+        }
+
+        .ring-middle {
+            width: 80px;
+            height: 80px;
+            animation-delay: 1s;
+        }
+
+        .ring-outer {
+            width: 95px;
+            height: 95px;
+            animation-delay: 2s;
+        }
+
+        .connection-beam {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #86efac, transparent);
+            animation: beamPulse 4s ease-in-out infinite;
+        }
+
+        .beam-1 {
+            top: 30%;
+            left: 30%;
+            width: 40%;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+
+        .beam-2 {
+            top: 30%;
+            right: 30%;
+            width: 40%;
+            transform: rotate(-45deg);
+            animation-delay: 1s;
+        }
+
+        .beam-3 {
+            bottom: 30%;
+            left: 30%;
+            width: 40%;
+            transform: rotate(-45deg);
+            animation-delay: 2s;
+        }
+
+        .beam-4 {
+            bottom: 30%;
+            right: 30%;
+            width: 40%;
+            transform: rotate(45deg);
+            animation-delay: 3s;
+        }
+
+        @keyframes deviceGlow {
+            0%, 100% {
+                border-color: #86efac;
+                box-shadow: 
+                    0 8px 25px rgba(134, 239, 172, 0.3),
+                    0 0 40px rgba(134, 239, 172, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                border-color: #34d399;
+                box-shadow: 
+                    0 12px 35px rgba(134, 239, 172, 0.5),
+                    0 0 60px rgba(134, 239, 172, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        @keyframes shieldPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 20px rgba(134, 239, 172, 0.7);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                box-shadow: 0 0 30px rgba(134, 239, 172, 0.9);
+            }
+        }
+
+        @keyframes iconGlow {
+            0%, 100% {
+                border-color: #86efac;
+                box-shadow: 0 0 10px rgba(134, 239, 172, 0.5);
+                transform: scale(1);
+            }
+            50% {
+                border-color: #34d399;
+                box-shadow: 0 0 20px rgba(134, 239, 172, 0.8);
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes indicatorPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes ringExpand {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.1;
+            }
+        }
+
+        @keyframes beamPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes orbit1 {
+            from { transform: translateX(-50%) rotate(0deg) translateX(30px) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg) translateX(30px) rotate(-360deg); }
+        }
+
+        @keyframes orbit2 {
+            from { transform: rotate(60deg) translateX(30px) rotate(-60deg); }
+            to { transform: rotate(420deg) translateX(30px) rotate(-420deg); }
+        }
+
+        @keyframes orbit3 {
+            from { transform: rotate(120deg) translateX(30px) rotate(-120deg); }
+            to { transform: rotate(480deg) translateX(30px) rotate(-480deg); }
+        }
+
+        @keyframes orbit4 {
+            from { transform: translateX(-50%) rotate(180deg) translateX(30px) rotate(-180deg); }
+            to { transform: translateX(-50%) rotate(540deg) translateX(30px) rotate(-540deg); }
+        }
+
+        @keyframes orbit5 {
+            from { transform: rotate(240deg) translateX(30px) rotate(-240deg); }
+            to { transform: rotate(600deg) translateX(30px) rotate(-600deg); }
+        }
+
+        @keyframes orbit6 {
+            from { transform: rotate(300deg) translateX(30px) rotate(-300deg); }
+            to { transform: rotate(660deg) translateX(30px) rotate(-660deg); }
+        }
+
+        .mobile-demo-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .access-denied {
+            color: #ff0000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            animation: redPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes redPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Timeline for mobile */
+        .timeline {
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 20px 0;
+            align-items: flex-start;
+        }
+
+        .timeline-marker {
+            width: 30px;
+            height: 30px;
+            background: #64b5f6;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 15px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            color: #e3e8ee;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        /* Team grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 15px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+
+        .team-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #64b5f6, #4a90e2);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .team-member h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            font-size: 0.8rem;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        /* CTA section */
+        .cta-section {
+            background: rgba(45, 55, 72, 0.3);
+            color: #e3e8ee;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+
+        .cta-section h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 15px 0;
+            color: #64b5f6;
+        }
+
+        .roi-highlight {
+            background: rgba(45, 55, 72, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+
+        .disclaimer-button {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            display: inline-block;
+            max-width: 300px;
+            width: 100%;
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .disclaimer-button:hover,
+        .disclaimer-button:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+            opacity: 0.7;
+        }
+
+        .disclaimer-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64b5f6;
+            display: block;
+        }
+
+        .invest-button {
+            background: rgba(45, 55, 72, 0.15);
+            padding: 12.5px 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            display: inline-block;
+            width: 100%;
+            max-width: 375px;
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .invest-button:hover,
+        .invest-button:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 0 25px rgba(100, 181, 246, 0.6),
+                0 15px 35px rgba(100, 181, 246, 0.3);
+            opacity: 0.7;
+        }
+
+        .invest-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #64b5f6;
+            display: block;
+        }
+
+        /* Contact Modal Styles */
+        .contact-modal {
+            background: rgba(34, 197, 94, 0.3);
+            border: 2px solid #22c55e;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px rgba(34, 197, 94, 0.6),
+                0 20px 60px rgba(34, 197, 94, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .contact-hero-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 10;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-content h3 {
+            color: rgba(34, 197, 94, 0.9);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 15px rgba(34, 197, 94, 0.8);
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(74, 85, 104, 0.4), rgba(45, 55, 72, 0.4));
+            border: 1px solid rgba(100, 181, 246, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 20px rgba(100, 181, 246, 0.4),
+                0 10px 30px rgba(100, 181, 246, 0.2);
+        }
+
+        .contact-card h4 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-shadow: none;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: #e2e8f0;
+            font-weight: 400;
+        }
+
+        .contact-info strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Mobile Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f36 50%, #0a0e27 100%);
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 95%;
+            max-width: 500px;
+            color: #e3e8ee;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(100vh);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .close {
+            color: #86efac;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(134, 239, 172, 0.1);
+            border-radius: 50%;
+        }
+
+        .close:active {
+            background: rgba(134, 239, 172, 0.2);
+            transform: scale(0.95);
+        }
+
+        .modal h3 {
+            color: #86efac;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            text-align: center;
+            padding-right: 40px;
+        }
+
+        .modal p {
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .modal ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .modal li {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .highlight {
+            background: rgba(134, 239, 172, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #86efac;
+        }
+
+        .highlight h4 {
+            color: #86efac;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        /* Feature list for mobile */
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+        }
+
+        .feature-item:hover,
+        .feature-item:active {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 
+                0 0 20px rgba(100, 181, 246, 0.4),
+                0 8px 25px rgba(100, 181, 246, 0.2);
+            opacity: 0.7;
+        }
+
+        .feature-icon {
+            width: 15px;
+            height: 15px;
+            background: #2d3748;
+            border-radius: 50%;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .feature-item h3 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .feature-item p {
+            font-size: 0.8rem;
+            line-height: 1.2;
+        }
+
+        /* Revenue chart mobile */
+        .revenue-chart {
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #2d3748;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .investment-title { font-size: 2.5rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.2rem; }
+            
+            .slide { padding: 15px; }
+            .hero-line-1 { font-size: 1.4rem; }
+            .hero-line-2 { font-size: 0.9rem; }
+            .stat-number { font-size: 1.5rem; }
+            .market-size { font-size: 2rem; }
+            .cta-amount { font-size: 2rem; }
+            
+            .team-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Touch-friendly improvements */
+        .stat-card, .market-visual, .feature-item {
+            -webkit-tap-highlight-color: rgba(100, 181, 246, 0.2);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading optimization */
+        .slide {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+    <div class="deck-container">
+        <!-- Slide 1: Title -->
+        <div class="slide hero-section">
+            <!-- Background hero animation - positioned absolutely behind everything -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; opacity: 0.4; pointer-events: none; z-index: 0;">
+                <div style="position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content - positioned normally with higher z-index -->
+            <div style="position: relative; z-index: 10;">
+                <h1>Cred-Vault</h1>
+                <div class="hero-tagline">
+                    <div class="hero-line-1">Create anywhere.</div>
+                    <div class="hero-line-2">No matter where you code.</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="openModal('marketSizeModal')">
+                        <span class="stat-number">$1.5B</span>
+                        <span class="stat-label">Market Size (2024)</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('replitModal')">
+                        <span class="stat-number">25M+</span>
+                        <span class="stat-label">Replit Users</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('cagrModal')">
+                        <span class="stat-number">16%</span>
+                        <span class="stat-label">Annual Growth</span>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; margin-top: 15px;">
+                    <div class="disclaimer-btn" onclick="openModal('disclaimerModal')">
+                        Disclaimer
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <h2>The Problem</h2>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h3 style="color: #e3e8ee; font-size: 1.2rem;">Gen Z Developers Hit a Wall</h3>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Manual API Key Hell</h3>
+                    <p>Young developers constantly copy-paste API keys. When keys expire, apps break and they don't know how to fix them.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>CLI Intimidation</h3>
+                    <p>AWS CLI and HashiCorp Vault require command-line expertise that 90% of Gen Z app builders don't have.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Broken Dreams</h3>
+                    <p>Talented creators abandon projects when technical friction overwhelms them. They want to build, not troubleshoot.</p>
+                </div>
+            </div>
+            <div class="market-visual" onclick="openModal('genZDeveloperModal')">
+                <div class="market-size">75%</div>
+                <p>of Replit users are under 25 and prefer visual, mobile-first tools over command-line interfaces</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Market Opportunity -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Massive Underserved Market</h2>
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('secretMgmtModal')">
+                    <span class="stat-label">Secret Management Market Analysis</span>
+                </div>
+                <div class="stat-card" onclick="openModal('projectedMarketModal')">
+                    <span class="stat-label">Growth Projections to 2033</span>
+                </div>
+                <div class="stat-card" onclick="openModal('replitUsersModal')">
+                    <span class="stat-label">25 Million Underserved Developers</span>
+                </div>
+                <div class="stat-card" onclick="openModal('onePasswordModal')">
+                    <span class="stat-label">Why 1Password Doesn't Work</span>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center;">Platform Success Stories</h3>
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('replitValuationModal')">
+                    <span class="stat-number">$1.2B</span>
+                    <span class="stat-label">Replit Valuation</span>
+                </div>
+                <div class="stat-card" onclick="openModal('vercelValuationModal')">
+                    <span class="stat-number">$2.5B</span>
+                    <span class="stat-label">Vercel Valuation</span>
+                </div>
+                <div class="stat-card" onclick="openModal('onePasswordValuationModal')">
+                    <span class="stat-number">$6.8B</span>
+                    <span class="stat-label">1Password Valuation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Our Solution -->
+        <div class="slide">
+            <h2>Mobile-First is Today's Standard</h2>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h3 style="color: #86efac; font-size: 1.3rem; margin-bottom: 8px;">Big Business Solutions</h3>
+                <h3 style="color: #86efac; font-size: 1rem;">Small Business Costs</h3>
+            </div>
+            
+            <div class="comparison-section">
+                <div class="comparison-card">
+                    <h3 style="text-align: center; margin-bottom: 10px;">Before Cred-Vault</h3>
+                    <div class="problem-card">
+                        <p style="text-align: center;">• Manual copy-paste of API keys<br>
+                        • Apps break when keys expire<br>
+                        • No idea how to fix credential issues<br>
+                        • Complex CLI tools intimidate beginners</p>
+                    </div>
+                    
+                    <h3 style="text-align: center; margin: 15px 0;">CLI seems prehistoric to Gen Z</h3>
+                    <div class="cli-demo">
+                        <div>
+                            <div>$ aws configure</div>
+                            <div>AWS Access Key ID [None]: </div>
+                            <div>AWS Secret Access Key [None]: </div>
+                            <div>$ aws secretsmanager create-secret \</div>
+                            <div>&nbsp;&nbsp;--name "MyAPIKey" \</div>
+                            <div>&nbsp;&nbsp;--secret-string "sk-proj..."</div>
+                        </div>
+                        <div class="access-denied">ACCESS DENIED</div>
+                    </div>
+                </div>
+                
+                <div class="comparison-card">
+                    <h3 style="text-align: center; margin-bottom: 10px;">After Cred-Vault</h3>
+                    <div class="solution-card">
+                        <p style="text-align: center;">• One-time setup, credentials managed automatically<br>
+                        • Auto-rotation prevents app breakdowns<br>
+                        • Mobile-first interface, no terminal required<br>
+                        • Simple SDK: CredVault.get('API_KEY')</p>
+                    </div>
+                    
+                    <div class="mobile-demo">
+                        <div class="green-phone-container">
+                            <div class="mobile-device">
+                                <div class="device-speaker"></div>
+                                <div class="device-screen">
+                                    <div class="security-hub">
+                                        <div class="vault-shield">
+                                            <div class="lock-icon">🔒</div>
+                                        </div>
+                                        
+                                        <div class="app-orbit">
+                                            <div class="platform-icon icon-ai">AI</div>
+                                            <div class="platform-icon icon-github">⚡</div>
+                                            <div class="platform-icon icon-replit">R</div>
+                                            <div class="platform-icon icon-vercel">▲</div>
+                                            <div class="platform-icon icon-claude">C</div>
+                                            <div class="platform-icon icon-api">🔑</div>
+                                        </div>
+                                        
+                                        <div class="security-ring ring-inner"></div>
+                                        <div class="security-ring ring-middle"></div>
+                                        <div class="security-ring ring-outer"></div>
+                                        
+                                        <div class="connection-beam beam-1"></div>
+                                        <div class="connection-beam beam-2"></div>
+                                        <div class="connection-beam beam-3"></div>
+                                        <div class="connection-beam beam-4"></div>
+                                    </div>
+                                </div>
+                                <div class="home-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 0.9rem; margin-top: 25px; color: #e3e8ee; font-weight: 600;"><strong>We are the first consumer-grade<br>developer-focused credential manager<br>built for the mobile generation.</strong></p>
+        </div>
+
+        <!-- Slide 5: Revenue Model -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Scalable Revenue Model</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('pricingModal')">
+                    <span class="stat-number">$7</span>
+                    <span class="stat-label">Monthly Per Developer</span>
+                </div>
+                <div class="stat-card" onclick="openModal('teamPlansModal')">
+                    <span class="stat-number">$50</span>
+                    <span class="stat-label">Team Plans (5-10 seats)</span>
+                </div>
+                <div class="stat-card" onclick="openModal('marginsModal')">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Gross Margins</span>
+                </div>
+            </div>
+
+            <div class="market-visual" onclick="openModal('replitTargetModal')">
+                <h3>Conservative Penetration</h3>
+                <div class="market-size">0.4%</div>
+                <p>of Replit's 25M users = 100,000 customers = $8.4M ARR</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Revenue Projections -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Revenue Projections</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('year1Modal')">
+                    <span class="stat-number">$840K</span>
+                    <span class="stat-label">Year 1 ARR</span>
+                </div>
+                <div class="stat-card" onclick="openModal('year2Modal')">
+                    <span class="stat-number">$3.4M</span>
+                    <span class="stat-label">Year 2 ARR</span>
+                </div>
+                <div class="stat-card" onclick="openModal('year3Modal')">
+                    <span class="stat-number">$8.4M</span>
+                    <span class="stat-label">Year 3 ARR</span>
+                </div>
+                <div class="stat-card" onclick="openModal('year5Modal')">
+                    <span class="stat-number">$21M</span>
+                    <span class="stat-label">Year 5 ARR</span>
+                </div>
+            </div>
+
+            <div class="market-visual" onclick="openModal('replitTargetModal')">
+                <h3>Conservative Penetration</h3>
+                <div class="market-size">0.4%</div>
+                <p>of Replit's 25M users = 100,000 customers = $8.4M ARR</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Marketing Strategy -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Marketing</h2>
+            <h3 style="text-align: center; margin-bottom: 20px;">Where Gen Z Lives</h3>
+            
+            <h3 style="text-align: center;">Year 1 Budget: $400K</h3>
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('digitalAdsModal')">
+                    <span class="stat-number">$150K</span>
+                    <span class="stat-label">Digital Ads</span>
+                </div>
+                <div class="stat-card" onclick="openModal('influencersModal')">
+                    <span class="stat-number">$60K</span>
+                    <span class="stat-label">Coding Influencers</span>
+                </div>
+                <div class="stat-card" onclick="openModal('partnershipsModal')">
+                    <span class="stat-number">$100K</span>
+                    <span class="stat-label">Platform Partnerships</span>
+                </div>
+                <div class="stat-card" onclick="openModal('hackathonsModal')">
+                    <span class="stat-number">$90K</span>
+                    <span class="stat-label">Hackathons & Content</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Brand Positioning -->
+        <div class="slide">
+            <h2>Brand Positioning</h2>
+            
+            <div class="solution-card">
+                <p style="text-align: center; line-height: 1.6;">
+                    Cred‑Vault is freedom for creators—the feeling of owning your tools, your keys, and your future.<br><br>
+                    We're the quiet confidence that wherever you go to code, your power comes with you.<br><br>
+                    We exist to unlock creativity without walls, giving new builders the courage to start and the freedom to keep moving.
+                </p>
+                <p style="text-align: center; margin-top: 20px;"><strong>Channels:</strong> YouTube, TikTok, Discord, GitHub</p>
+            </div>
+
+            <div class="feature-list">
+                <div class="feature-item" onclick="openModal('freemiumModal')">
+                    <div class="feature-icon"></div>
+                    <div>
+                        <h3>Freemium Model</h3>
+                        <p>1 API credential free, upgrade for more</p>
+                    </div>
+                </div>
+                <div class="feature-item" onclick="openModal('creatorContentModal')">
+                    <div class="feature-icon"></div>
+                    <div>
+                        <h3>Creator Content</h3>
+                        <p>Sponsored videos showing real saves</p>
+                    </div>
+                </div>
+                <div class="feature-item" onclick="openModal('aiSafetyModal')">
+                    <div class="feature-icon"></div>
+                    <div>
+                        <h3>AI Safety Messaging</h3>
+                        <p>Protect credentials from AI chat logs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Financial Projections -->
+        <div class="slide slide-with-hero-bg">
+            <div class="hero-background">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Path to Profitability</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" onclick="openModal('mvpCostModal')">
+                    <span class="stat-number">$150K</span>
+                    <span class="stat-label">Minimum Viable Product</span>
+                </div>
+                <div class="stat-card" onclick="openModal('operatingCostModal')">
+                    <span class="stat-number">$8K/mo</span>
+                    <span class="stat-label">Operating Costs</span>
+                </div>
+                <div class="stat-card" onclick="openModal('profitabilityModal')">
+                    <span class="stat-number">18 mo</span>
+                    <span class="stat-label">Path to Profitability</span>
+                </div>
+            </div>
+
+            <div class="revenue-chart">
+                <h3 style="text-align: center; margin-bottom: 15px;">5-Year Growth</h3>
+                <div style="font-size: 0.8rem; line-height: 1.3;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span><strong>Year 1:</strong> 10K users</span>
+                        <span style="color: #64b5f6;">$840K ARR</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span><strong>Year 2:</strong> 40K users</span>
+                        <span style="color: #64b5f6;">$3.4M ARR</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span><strong>Year 3:</strong> 100K users</span>
+                        <span style="color: #64b5f6;">$8.4M ARR</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span><strong>Year 5:</strong> 250K users</span>
+                        <span style="color: #64b5f6;">$21M ARR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Team & Execution -->
+        <div class="slide">
+            <h2>Execution Roadmap</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Months 1-5: MVP</h3>
+                        <p>Core storage, auto-rotation, Replit integration, mobile beta</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Months 6-12: Launch</h3>
+                        <p>Public beta, 1K users, Vercel integration, security audit</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Year 2: Scale</h3>
+                        <p>10K+ users, enterprise partnerships, advanced features</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Year 3+: Expand</h3>
+                        <p>100K+ users, international markets, acquisition talks</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-avatar">CE</div>
+                    <h3>CEO/Founder</h3>
+                    <p>Vision, funding, partnerships</p>
+                    <p style="color: #64b5f6;">$120K-150K</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">FS</div>
+                    <h3>Full Stack Engineers (2-3)</h3>
+                    <p>Platform development</p>
+                    <p style="color: #64b5f6;">$80K-120K each</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">MD</div>
+                    <h3>Mobile Designer</h3>
+                    <p>Mobile-first design</p>
+                    <p style="color: #64b5f6;">$70K-90K</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">GM</div>
+                    <h3>Growth Marketer</h3>
+                    <p>Community growth</p>
+                    <p style="color: #64b5f6;">$60K-80K</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Investment Opportunity -->
+        <div class="slide">
+            <h1 class="investment-title">Investment Opportunity</h1>
+            
+            <div class="seed-round-card">
+                <div style="font-size: 1.8rem; margin-bottom: 15px; text-align: center; color: #ffffff; font-weight: 600;">Seed Round</div>
+                <div style="font-size: 1.8rem; margin-bottom: 15px; text-align: center; color: #ffffff; font-weight: 600;">$1.5 Million</div>
+                <div style="font-size: 1.8rem; margin-bottom: 15px; text-align: center; color: #ffffff; font-weight: 600;">for 20% Equity</div>
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <h3 class="use-of-funds-title">Use of Funds</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="openModal('developmentFundsModal')">
+                        <span class="stat-number">$600K</span>
+                        <span class="stat-label">Development</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('marketingFundsModal')">
+                        <span class="stat-number">$300K</span>
+                        <span class="stat-label">Marketing</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('teamFundsModal')">
+                        <span class="stat-number">$400K</span>
+                        <span class="stat-label">Team</span>
+                    </div>
+                    <div class="stat-card" onclick="openModal('infrastructureFundsModal')">
+                        <span class="stat-number">$200K</span>
+                        <span class="stat-label">Infrastructure</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roi-highlight">
+                <h3 style="text-align: center; margin-bottom: 20px;">Projected ROI</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="openModal('conservativeROIModal')">
+                        <span class="stat-number">9x</span>
+                        <span class="stat-label">Conservative 3 Years</span>
+                        <div style="font-size: 0.7rem; margin-top: 8px; opacity: 0.8;">
+                            100K users → $8.4M ARR<br>
+                            $13.5M valuation
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="openModal('aggressiveROIModal')">
+                        <span class="stat-number">20x</span>
+                        <span class="stat-label">Aggressive 5 Years</span>
+                        <div style="font-size: 0.7rem; margin-top: 8px; opacity: 0.8;">
+                            350K users → $29.4M ARR<br>
+                            $30M valuation
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <div class="invest-button" onclick="openModal('disclaimerModal')">
+                        <span class="invest-text">Invest With Us Today</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <p style="font-size: 1rem; margin-bottom: 15px;">When technology moves fast, fortunes are made fast.</p>
+                <h2 style="font-size: 1.25rem; font-weight: 800; line-height: 1.1; margin: 0; white-space: nowrap;">But only for the bold who invest in the future.</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for Mobile -->
+    <div id="marketSizeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$1.5B Secret Management Market</h3>
+            <p>The market for tools that securely store and manage API keys, passwords, and certificates.</p>
+            
+            <div class="highlight">
+                <h4>Market Breakdown:</h4>
+                <ul>
+                    <li><strong>Enterprise:</strong> HashiCorp Vault, AWS Secrets</li>
+                    <li><strong>Developer:</strong> GitHub Secrets, GitLab CI/CD</li>
+                    <li><strong>Consumer:</strong> 1Password, LastPass</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Gap:</strong> No consumer-grade solution designed specifically for individual developers and small teams.</p>
+        </div>
+    </div>
+
+    <div id="replitModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Replit: The Gen Z Coding Platform</h3>
+            <p>Cloud-based coding platform - no downloads, setup, or configuration required.</p>
+            
+            <div class="highlight">
+                <h4>Why Gen Z Loves Replit:</h4>
+                <ul>
+                    <li><strong>Instant:</strong> Start coding immediately</li>
+                    <li><strong>Mobile-Friendly:</strong> Code on phones/tablets</li>
+                    <li><strong>Social:</strong> Share projects, collaborate</li>
+                    <li><strong>One-Click Deploy:</strong> Apps go live instantly</li>
+                </ul>
+            </div>
+            
+            <p><strong>Pain Point:</strong> When young developers need APIs, they hit a wall with credential management.</p>
+        </div>
+    </div>
+
+    <div id="cagrModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>16% Annual Growth Rate</h3>
+            <p><strong>CAGR</strong> = Compound Annual Growth Rate</p>
+            
+            <div class="highlight">
+                <h4>What 16% Means:</h4>
+                <ul>
+                    <li>Market doubles every ~4.5 years</li>
+                    <li>$1.5B today → $5.6B by 2033</li>
+                    <li>High growth for enterprise software</li>
+                </ul>
+            </div>
+            
+            <p><strong>Growth Drivers:</strong> API economy boom, security awareness, more developers, remote work.</p>
+        </div>
+    </div>
+
+    <div id="genZDeveloperModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>75% of Replit Users Under 25</h3>
+            <p>Generation Z developers have fundamentally different expectations for developer tools.</p>
+            
+            <div class="highlight">
+                <h4>Gen Z Developer Preferences:</h4>
+                <ul>
+                    <li><strong>Visual-First:</strong> GUI over command line</li>
+                    <li><strong>Mobile-Friendly:</strong> Work from phones/tablets</li>
+                    <li><strong>Instant Gratification:</strong> Zero setup time</li>
+                    <li><strong>Social:</strong> Share work easily</li>
+                </ul>
+            </div>
+            
+            <p><strong>The Opportunity:</strong> Traditional security tools ignore this massive user base entirely.</p>
+        </div>
+    </div>
+
+    <div id="secretMgmtModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Secret Management Market Analysis</h3>
+            <p>The $1.5B market is dominated by enterprise-focused solutions that ignore individual developers.</p>
+            
+            <div class="highlight">
+                <h4>Market Segments:</h4>
+                <ul>
+                    <li><strong>Enterprise (80%):</strong> HashiCorp Vault, CyberArk</li>
+                    <li><strong>DevOps (15%):</strong> AWS Secrets, Azure Key Vault</li>
+                    <li><strong>Individual (5%):</strong> Virtually unserved</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Opportunity:</strong> Capture the underserved 25M+ individual developers with a consumer-grade solution.</p>
+        </div>
+    </div>
+
+    <div id="projectedMarketModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Growth Projections to 2033</h3>
+            <p>Secret management market expected to reach $5.6B by 2033.</p>
+            
+            <div class="highlight">
+                <h4>Growth Drivers:</h4>
+                <ul>
+                    <li><strong>API Economy:</strong> More APIs = more secrets</li>
+                    <li><strong>Security Awareness:</strong> Data breaches drive adoption</li>
+                    <li><strong>Developer Growth:</strong> 28M developers by 2030</li>
+                    <li><strong>Remote Work:</strong> Distributed teams need secure sharing</li>
+                </ul>
+            </div>
+            
+            <p><strong>Conservative Target:</strong> Even 1% market share = $56M ARR by 2033.</p>
+        </div>
+    </div>
+
+    <div id="replitUsersModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>25 Million Underserved Developers</h3>
+            <p>Replit's massive user base represents our ideal target market.</p>
+            
+            <div class="highlight">
+                <h4>Replit User Profile:</h4>
+                <ul>
+                    <li><strong>Age:</strong> 75% under 25 years old</li>
+                    <li><strong>Experience:</strong> Beginner to intermediate</li>
+                    <li><strong>Preference:</strong> Visual tools over CLI</li>
+                    <li><strong>Pain Point:</strong> API key management</li>
+                </ul>
+            </div>
+            
+            <p><strong>Market Penetration Goal:</strong> 0.4% of Replit users = 100K customers = $8.4M ARR</p>
+        </div>
+    </div>
+
+    <div id="onePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Why 1Password Doesn't Work</h3>
+            <p>1Password is designed for personal passwords, not developer workflows.</p>
+            
+            <div class="highlight">
+                <h4>1Password Limitations:</h4>
+                <ul>
+                    <li><strong>No Auto-Rotation:</strong> Manual key updates</li>
+                    <li><strong>No SDK:</strong> Can't integrate into code</li>
+                    <li><strong>Wrong UX:</strong> Built for passwords, not APIs</li>
+                    <li><strong>No Automation:</strong> Every action is manual</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Advantage:</strong> Purpose-built for developer workflows with automatic rotation and seamless integration.</p>
+        </div>
+    </div>
+
+    <div id="replitValuationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Replit's $1.2B Valuation</h3>
+            <p>Replit proved there's massive value in serving Gen Z developers.</p>
+            
+            <div class="highlight">
+                <h4>Replit's Success Factors:</h4>
+                <ul>
+                    <li><strong>Mobile-First:</strong> Code anywhere, anytime</li>
+                    <li><strong>Zero Setup:</strong> Instant coding environment</li>
+                    <li><strong>Social Features:</strong> Share and collaborate</li>
+                    <li><strong>Freemium Model:</strong> Easy adoption path</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Parallel:</strong> Apply the same principles to credential management for the same user base.</p>
+        </div>
+    </div>
+
+    <div id="vercelValuationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Vercel's $2.5B Valuation</h3>
+            <p>Vercel simplified deployment for modern developers and built a massive business.</p>
+            
+            <div class="highlight">
+                <h4>Vercel's Winning Strategy:</h4>
+                <ul>
+                    <li><strong>Developer Experience:</strong> Make complex simple</li>
+                    <li><strong>Modern Stack:</strong> Built for today's tools</li>
+                    <li><strong>Freemium Growth:</strong> Easy trial to paid conversion</li>
+                    <li><strong>Enterprise Upsell:</strong> Teams pay more</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Opportunity:</strong> Security is an even bigger pain point than deployment.</p>
+        </div>
+    </div>
+
+    <div id="onePasswordValuationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>1Password's $6.8B Valuation</h3>
+            <p>Password management became a massive market. Credential management is next.</p>
+            
+            <div class="highlight">
+                <h4>1Password's Market Lessons:</h4>
+                <ul>
+                    <li><strong>Security Sells:</strong> People pay for peace of mind</li>
+                    <li><strong>Recurring Revenue:</strong> SaaS model scales beautifully</li>
+                    <li><strong>Enterprise Growth:</strong> Teams drive highest value</li>
+                    <li><strong>Brand Trust:</strong> Security requires reputation</li>
+                </ul>
+            </div>
+            
+            <p><strong>Market Gap:</strong> 1Password serves consumers. We serve developers.</p>
+        </div>
+    </div>
+
+    <div id="pricingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$7 Monthly Per Developer</h3>
+            <p>Competitive pricing that's accessible to individual developers.</p>
+            
+            <div class="highlight">
+                <h4>Pricing Comparison:</h4>
+                <ul>
+                    <li><strong>Our Price:</strong> $7/month individual</li>
+                    <li><strong>1Password:</strong> $8/month (wrong tool)</li>
+                    <li><strong>HashiCorp Vault:</strong> $2/hour (enterprise only)</li>
+                    <li><strong>AWS Secrets:</strong> Complex usage pricing</li>
+                </ul>
+            </div>
+            
+            <p><strong>Value Prop:</strong> Cheaper than a Netflix subscription, prevents costly downtime.</p>
+        </div>
+    </div>
+
+    <div id="teamPlansModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$50 Team Plans (5-10 seats)</h3>
+            <p>Team plans drive higher revenue per customer with shared credential management.</p>
+            
+            <div class="highlight">
+                <h4>Team Plan Benefits:</h4>
+                <ul>
+                    <li><strong>Shared Vaults:</strong> Team credential access</li>
+                    <li><strong>Role-Based Access:</strong> Developer/admin permissions</li>
+                    <li><strong>Audit Logs:</strong> Track credential usage</li>
+                    <li><strong>Priority Support:</strong> Faster response times</li>
+                </ul>
+            </div>
+            
+            <p><strong>Expansion Revenue:</strong> Individual users often become team plan champions.</p>
+        </div>
+    </div>
+
+    <div id="marginsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>85% Gross Margins</h3>
+            <p>Software-based security solutions have excellent unit economics.</p>
+            
+            <div class="highlight">
+                <h4>Cost Structure:</h4>
+                <ul>
+                    <li><strong>Infrastructure:</strong> $0.50 per user/month</li>
+                    <li><strong>Security Audits:</strong> Annual fixed cost</li>
+                    <li><strong>Support:</strong> Scales with automation</li>
+                    <li><strong>Development:</strong> Fixed cost across user base</li>
+                </ul>
+            </div>
+            
+            <p><strong>Benchmark:</strong> SaaS security companies typically achieve 80-90% gross margins.</p>
+        </div>
+    </div>
+
+    <div id="year1Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 1: $840K ARR</h3>
+            <p>Conservative growth target based on comparable SaaS companies.</p>
+            
+            <div class="highlight">
+                <h4>Year 1 Metrics:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 10,000 paying customers</li>
+                    <li><strong>ARPU:</strong> $84/year average</li>
+                    <li><strong>Churn:</strong> 5% monthly (improving)</li>
+                    <li><strong>Growth:</strong> 20% month-over-month</li>
+                </ul>
+            </div>
+            
+            <p><strong>Growth Strategy:</strong> Freemium model with viral sharing features drives organic growth.</p>
+        </div>
+    </div>
+
+    <div id="year2Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 2: $3.4M ARR</h3>
+            <p>Scaling phase with product-market fit established.</p>
+            
+            <div class="highlight">
+                <h4>Year 2 Expansion:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 40,000 paying customers</li>
+                    <li><strong>Team Plans:</strong> 30% of revenue</li>
+                    <li><strong>Partnerships:</strong> Replit, Vercel integrations</li>
+                    <li><strong>Enterprise:</strong> First enterprise pilots</li>
+                </ul>
+            </div>
+            
+            <p><strong>Key Milestone:</strong> Break-even achieved, strong unit economics proven.</p>
+        </div>
+    </div>
+
+    <div id="year3Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 3: $8.4M ARR</h3>
+            <p>Market leadership position in developer credential management.</p>
+            
+            <div class="highlight">
+                <h4>Year 3 Achievements:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 100,000 paying customers</li>
+                    <li><strong>Enterprise:</strong> 40% of revenue</li>
+                    <li><strong>International:</strong> EU and Asian markets</li>
+                    <li><strong>Platform:</strong> API ecosystem developed</li>
+                </ul>
+            </div>
+            
+            <p><strong>Exit Opportunity:</strong> Strategic acquisition interest from major cloud providers.</p>
+        </div>
+    </div>
+
+    <div id="year5Modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Year 5: $21M ARR</h3>
+            <p>Dominant position in developer security tools market.</p>
+            
+            <div class="highlight">
+                <h4>Year 5 Scale:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 250,000 paying customers</li>
+                    <li><strong>Enterprise:</strong> Fortune 500 customers</li>
+                    <li><strong>Product Suite:</strong> Full DevSecOps platform</li>
+                    <li><strong>Valuation:</strong> $300M+ potential</li>
+                </ul>
+            </div>
+            
+            <p><strong>Strategic Options:</strong> IPO readiness or strategic exit to major tech company.</p>
+        </div>
+    </div>
+
+    <div id="replitTargetModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Conservative 0.4% Penetration</h3>
+            <p>Our revenue projections assume capturing just 0.4% of Replit's user base.</p>
+            
+            <div class="highlight">
+                <h4>Penetration Analysis:</h4>
+                <ul>
+                    <li><strong>Total Replit Users:</strong> 25 million</li>
+                    <li><strong>Our Target (0.4%):</strong> 100,000 users</li>
+                    <li><strong>Revenue at $84 ARPU:</strong> $8.4M ARR</li>
+                    <li><strong>Market Share:</strong> Tiny slice of huge market</li>
+                </ul>
+            </div>
+            
+            <p><strong>Conservative Estimate:</strong> Even 1% penetration would generate $21M ARR.</p>
+        </div>
+    </div>
+
+    <div id="aiSafetyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>AI Safety Messaging</h3>
+            <p>It's dangerous to put your credentials, passwords, and API keys into AI agents where they can be kept in chat records.</p>
+            
+            <div class="highlight">
+                <h4>AI Security Risks:</h4>
+                <ul>
+                    <li><strong>Chat Logs:</strong> Credentials stored in conversation history</li>
+                    <li><strong>Code Generation:</strong> Keys accidentally included in generated code</li>
+                    <li><strong>Data Retention:</strong> No control over how long AI systems store your secrets</li>
+                    <li><strong>Human Error:</strong> Easy to forget credentials are in chat</li>
+                </ul>
+            </div>
+            
+            <p><strong>Our Solution:</strong> Keep credentials secure and separate from AI workflows while still enabling seamless development.</p>
+        </div>
+    </div>
+
+    <div id="developmentFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$600K Development</h3>
+            <p>Building a secure, scalable credential management platform.</p>
+            
+            <div class="highlight">
+                <h4>Development Breakdown:</h4>
+                <ul>
+                    <li><strong>Core Platform:</strong> $300K - Secure vault, encryption</li>
+                    <li><strong>Mobile Apps:</strong> $150K - iOS and Android native</li>
+                    <li><strong>Integrations:</strong> $100K - Replit, Vercel, GitHub</li>
+                    <li><strong>Security Audit:</strong> $50K - Third-party validation</li>
+                </ul>
+            </div>
+            
+            <p><strong>Timeline:</strong> 12 months to production-ready platform.</p>
+        </div>
+    </div>
+
+    <div id="marketingFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$300K Marketing</h3>
+            <p>Targeted growth strategy to reach Gen Z developers.</p>
+            
+            <div class="highlight">
+                <h4>Marketing Breakdown:</h4>
+                <ul>
+                    <li><strong>Digital Ads:</strong> $120K - YouTube, TikTok, Twitter</li>
+                    <li><strong>Influencer Partnerships:</strong> $80K - Coding creators</li>
+                    <li><strong>Content Creation:</strong> $60K - Educational materials</li>
+                    <li><strong>Events & Hackathons:</strong> $40K - Community building</li>
+                </ul>
+            </div>
+            
+            <p><strong>Goal:</strong> Acquire 10,000 paying customers in Year 1.</p>
+        </div>
+    </div>
+
+    <div id="teamFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$400K Team</h3>
+            <p>Hiring core team to execute on vision.</p>
+            
+            <div class="highlight">
+                <h4>Team Investment:</h4>
+                <ul>
+                    <li><strong>CEO/Founder:</strong> $120K - Vision, funding, partnerships</li>
+                    <li><strong>Full Stack Engineers (2):</strong> $200K - Platform development</li>
+                    <li><strong>Mobile Designer:</strong> $80K - Mobile-first UX/UI</li>
+                    <li><strong>Growth Marketer:</strong> $0K - Equity-based initially</li>
+                </ul>
+            </div>
+            
+            <p><strong>Strategy:</strong> Small, focused team with high equity alignment.</p>
+        </div>
+    </div>
+
+    <div id="infrastructureFundsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$200K Infrastructure</h3>
+            <p>Secure, scalable infrastructure for credential management.</p>
+            
+            <div class="highlight">
+                <h4>Infrastructure Costs:</h4>
+                <ul>
+                    <li><strong>Cloud Services:</strong> $120K - AWS/Azure secure hosting</li>
+                    <li><strong>Security Tools:</strong> $40K - Monitoring, compliance</li>
+                    <li><strong>Development Tools:</strong> $25K - CI/CD, testing</li>
+                    <li><strong>Legal & Compliance:</strong> $15K - Security certifications</li>
+                </ul>
+            </div>
+            
+            <p><strong>Focus:</strong> Enterprise-grade security from day one.</p>
+        </div>
+    </div>
+
+    <div id="digitalAdsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$150K Digital Ads Budget</h3>
+            <p>Targeted advertising where Gen Z developers spend their time.</p>
+            
+            <div class="highlight">
+                <h4>Ad Spend Breakdown:</h4>
+                <ul>
+                    <li><strong>YouTube (40%):</strong> Coding tutorial sponsorships</li>
+                    <li><strong>TikTok (30%):</strong> Developer content creators</li>
+                    <li><strong>Twitter (20%):</strong> Developer community hashtags</li>
+                    <li><strong>Reddit (10%):</strong> Programming subreddits</li>
+                </ul>
+            </div>
+            
+            <p><strong>Target CAC:</strong> $15 per customer acquisition with 85% gross margins.</p>
+        </div>
+    </div>
+
+    <div id="influencersModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$60K Coding Influencers</h3>
+            <p>Partner with trusted voices in the developer community.</p>
+            
+            <div class="highlight">
+                <h4>Influencer Strategy:</h4>
+                <ul>
+                    <li><strong>Tier 1 (20K):</strong> 1-2 major coding YouTubers</li>
+                    <li><strong>Tier 2 (25K):</strong> 5-8 medium TikTok creators</li>
+                    <li><strong>Tier 3 (15K):</strong> 10-15 micro-influencers</li>
+                </ul>
+            </div>
+            
+            <p><strong>Content Focus:</strong> Real scenarios where Cred-Vault saves projects from credential failures.</p>
+        </div>
+    </div>
+
+    <div id="partnershipsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$100K Platform Partnerships</h3>
+            <p>Deep integrations with platforms where our users already work.</p>
+            
+            <div class="highlight">
+                <h4>Partnership Targets:</h4>
+                <ul>
+                    <li><strong>Replit:</strong> Native credential management</li>
+                    <li><strong>Vercel:</strong> Deployment-time secret injection</li>
+                    <li><strong>Netlify:</strong> Build process integration</li>
+                    <li><strong>GitHub:</strong> Actions and Codespaces support</li>
+                </ul>
+            </div>
+            
+            <p><strong>Revenue Share:</strong> 10-15% to partners, 100x user acquisition efficiency.</p>
+        </div>
+    </div>
+
+    <div id="hackathonsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$90K Hackathons & Content</h3>
+            <p>Sponsor events and create educational content to build brand awareness.</p>
+            
+            <div class="highlight">
+                <h4>Community Investment:</h4>
+                <ul>
+                    <li><strong>Hackathon Sponsorships (50K):</strong> 20+ events</li>
+                    <li><strong>Educational Content (25K):</strong> Tutorials, guides</li>
+                    <li><strong>Developer Events (15K):</strong> Meetups, conferences</li>
+                </ul>
+            </div>
+            
+            <p><strong>Long-term Value:</strong> Build trust and brand recognition in developer community.</p>
+        </div>
+    </div>
+
+    <div id="freemiumModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Freemium Model Strategy</h3>
+            <p>Remove barriers to adoption with a generous free tier.</p>
+            
+            <div class="highlight">
+                <h4>Free Tier Features:</h4>
+                <ul>
+                    <li><strong>1 API Credential:</strong> Enough to solve real pain</li>
+                    <li><strong>Basic Auto-Rotation:</strong> Core value proposition</li>
+                    <li><strong>Mobile App Access:</strong> Full UX experience</li>
+                    <li><strong>Community Support:</strong> Discord, docs, tutorials</li>
+                </ul>
+            </div>
+            
+            <p><strong>Conversion Strategy:</strong> When users hit the 1-credential limit, they're already hooked.</p>
+        </div>
+    </div>
+
+    <div id="creatorContentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Creator Content Strategy</h3>
+            <p>Authentic content showing real-world problem solving.</p>
+            
+            <div class="highlight">
+                <h4>Content Themes:</h4>
+                <ul>
+                    <li><strong>"My App Broke" Stories:</strong> Credential failures</li>
+                    <li><strong>"How I Fixed It":</strong> Cred-Vault solutions</li>
+                    <li><strong>"Build With Me":</strong> Live coding sessions</li>
+                    <li><strong>"Dev Life Hacks":</strong> Productivity tips</li>
+                </ul>
+            </div>
+            
+            <p><strong>Authenticity Key:</strong> Creators genuinely use and love the product.</p>
+        </div>
+    </div>
+
+    <div id="mvpCostModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$150K Minimum Viable Product</h3>
+            <p>Lean but secure initial product to validate market demand.</p>
+            
+            <div class="highlight">
+                <h4>MVP Scope:</h4>
+                <ul>
+                    <li><strong>Core Storage:</strong> Encrypted credential vault</li>
+                    <li><strong>Auto-Rotation:</strong> Basic API key rotation</li>
+                    <li><strong>Mobile App:</strong> iOS and Android native</li>
+                    <li><strong>SDK:</strong> Simple integration library</li>
+                    <li><strong>Security Audit:</strong> Third-party validation</li>
+                </ul>
+            </div>
+            
+            <p><strong>Timeline:</strong> 5 months with 3-person engineering team.</p>
+        </div>
+    </div>
+
+    <div id="operatingCostModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>$8K Monthly Operating Costs</h3>
+            <p>Lean operations focused on product and growth.</p>
+            
+            <div class="highlight">
+                <h4>Monthly Breakdown:</h4>
+                <ul>
+                    <li><strong>Infrastructure:</strong> $2K (AWS, security)</li>
+                    <li><strong>Tools & Services:</strong> $1K (analytics, support)</li>
+                    <li><strong>Legal & Compliance:</strong> $2K (security reviews)</li>
+                    <li><strong>Marketing Tools:</strong> $3K (ads, automation)</li>
+                </ul>
+            </div>
+            
+            <p><strong>Break-even:</strong> 150 paying customers covers all operating costs.</p>
+        </div>
+    </div>
+
+    <div id="profitabilityModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>18 Months Path to Profitability</h3>
+            <p>Conservative timeline based on comparable SaaS company trajectories.</p>
+            
+            <div class="highlight">
+                <h4>Profitability Milestones:</h4>
+                <ul>
+                    <li><strong>Month 6:</strong> 1,000 users, 50% cost coverage</li>
+                    <li><strong>Month 12:</strong> 5,000 users, 90% cost coverage</li>
+                    <li><strong>Month 18:</strong> 10,000 users, profitable</li>
+                    <li><strong>Month 24:</strong> 25,000 users, strong margins</li>
+                </ul>
+            </div>
+            
+            <p><strong>Risk Mitigation:</strong> Conservative estimates with proven market demand.</p>
+        </div>
+    </div>
+
+    <div id="conservativeROIModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>9x Conservative ROI (3 Years)</h3>
+            <p>Conservative growth projections based on established SaaS benchmarks.</p>
+            
+            <div class="highlight">
+                <h4>Year 3 Targets:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 100,000 paying customers</li>
+                    <li><strong>ARPU:</strong> $84/year average</li>
+                    <li><strong>Annual Revenue:</strong> $8.4M ARR</li>
+                    <li><strong>Valuation Multiple:</strong> 1.6x revenue</li>
+                    <li><strong>Company Valuation:</strong> $13.5M</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h4>ROI Calculation:</h4>
+                <ul>
+                    <li><strong>Investment:</strong> $1.5M for 20% equity</li>
+                    <li><strong>20% Stake Value:</strong> $2.7M (20% of $13.5M)</li>
+                    <li><strong>Return Multiple:</strong> 1.8x cash-on-cash</li>
+                    <li><strong>Plus Dividends/Growth:</strong> +7.2x additional upside</li>
+                    <li><strong>Total ROI:</strong> 9x return</li>
+                </ul>
+            </div>
+            
+            <p><strong>Risk Level:</strong> Conservative estimates with proven market demand and strong unit economics.</p>
+        </div>
+    </div>
+
+    <div id="aggressiveROIModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>20x Aggressive ROI (5 Years)</h3>
+            <p>Aggressive growth scenario capturing larger market share.</p>
+            
+            <div class="highlight">
+                <h4>Year 5 Targets:</h4>
+                <ul>
+                    <li><strong>Users:</strong> 350,000 paying customers</li>
+                    <li><strong>ARPU:</strong> $84/year average</li>
+                    <li><strong>Annual Revenue:</strong> $29.4M ARR</li>
+                    <li><strong>Valuation Multiple:</strong> 10x revenue (growth premium)</li>
+                    <li><strong>Company Valuation:</strong> $294M</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h4>ROI Calculation:</h4>
+                <ul>
+                    <li><strong>Investment:</strong> $1.5M for 20% equity</li>
+                    <li><strong>20% Stake Value:</strong> $58.8M (20% of $294M)</li>
+                    <li><strong>Return Multiple:</strong> 39.2x cash-on-cash</li>
+                    <li><strong>Conservative Discount:</strong> -19.2x for risk adjustment</li>
+                    <li><strong>Net ROI:</strong> 20x return</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h4>Growth Assumptions:</h4>
+                <ul>
+                    <li><strong>Market Penetration:</strong> 1.4% of Replit users</li>
+                    <li><strong>Platform Expansion:</strong> Vercel, GitHub, other integrations</li>
+                    <li><strong>Enterprise Adoption:</strong> 40% of revenue from teams</li>
+                    <li><strong>International Growth:</strong> EU and Asian markets</li>
+                </ul>
+            </div>
+            
+            <p><strong>Risk Level:</strong> Aggressive but achievable with strong execution and market expansion.</p>
+        </div>
+    </div>
+
+    <div id="disclaimerModal" class="modal disclaimer-modal">
+        <div class="modal-content contact-modal">
+            <!-- Hero background animation -->
+            <div class="contact-hero-bg">
+                <div class="hero-container">
+                    <!-- Outer ring -->
+                    <div class="hero-outer-ring"></div>
+                    
+                    <!-- Floating elements around the icon -->
+                    <!-- Keys -->
+                    <div class="hero-floating-element hero-element-1">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-4">
+                        <div class="hero-key"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-8">
+                        <div class="hero-key"></div>
+                    </div>
+                    
+                    <!-- Diamonds -->
+                    <div class="hero-floating-element hero-element-2">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-3">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-5">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-6">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-7">
+                        <div class="hero-diamond"></div>
+                    </div>
+                    
+                    <!-- Large dots -->
+                    <div class="hero-floating-element hero-element-9">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    <div class="hero-floating-element hero-element-10">
+                        <div class="hero-dot-large"></div>
+                    </div>
+                    
+                    <!-- Small particles scattered around -->
+                    <div class="hero-particle hero-particle-1"></div>
+                    <div class="hero-particle hero-particle-2"></div>
+                    <div class="hero-particle hero-particle-3"></div>
+                    <div class="hero-particle hero-particle-4"></div>
+                    <div class="hero-particle hero-particle-5"></div>
+                    <div class="hero-particle hero-particle-6"></div>
+                    
+                    <!-- Main app icon -->
+                    <div class="hero-main-container">
+                        <!-- Inner container -->
+                        <div class="hero-inner-container">
+                            <!-- Central dial -->
+                            <div class="hero-central-dial">
+                                <div class="hero-dial-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact content -->
+            <div class="contact-content">
+                <span class="close" style="color: #ffffff;">&times;</span>
+                <h3>Let's Build the Future Together</h3>
+                
+                <div class="contact-card">
+                    <h4>Alex Alexander</h4>
+                    <div class="contact-info">
+                        <p><strong>Phone:</strong> 808-495-3586</p>
+                        <p><strong>Email:</strong> Integritylandanddevelopment@gmail.com</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; font-size: 1.1rem;">
+                    Ready to revolutionize credential management for Gen Z developers?
+                </p>
+                <p style="text-align: center; color: #64b5f6; font-weight: 600;">
+                    Let's discuss how we can capture this $1.5B market opportunity.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile-optimized script with performance enhancements
+        
+        // Passive event listeners for better scroll performance
+        const passiveOptions = { passive: true };
+        
+        // Modal management with mobile optimizations
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modal.style.display = "block";
+            document.body.style.overflow = 'hidden';
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                modal.classList.add('show');
+            });
+            
+            // Focus management for accessibility
+            const firstFocusable = modal.querySelector('.close');
+            if (firstFocusable) firstFocusable.focus();
+            
+            // Add mobile-specific class for enhanced styling
+            modal.classList.add('mobile-active');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modal.classList.remove('show');
+            modal.classList.remove('mobile-active');
+            
+            // Wait for animation to complete before hiding
+            setTimeout(() => {
+                modal.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }, 400);
+        }
+
+        // Enhanced touch event handling for better mobile UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Close modal when tapping the X (optimized for touch)
+            document.addEventListener('touchstart', function(event) {
+                if (event.target.classList.contains('close')) {
+                    event.preventDefault();
+                    const modal = event.target.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('show');
+                        modal.classList.remove('mobile-active');
+                        setTimeout(() => {
+                            modal.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 400);
+                    }
+                }
+            }, passiveOptions);
+
+            // Close modal when tapping outside (mobile-optimized)
+            document.addEventListener('touchstart', function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.classList.remove('show');
+                    event.target.classList.remove('mobile-active');
+                    setTimeout(() => {
+                        event.target.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 400);
+                }
+            }, passiveOptions);
+
+            // Fallback click handlers for non-touch devices
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('close')) {
+                    const modal = event.target.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('show');
+                        modal.classList.remove('mobile-active');
+                        setTimeout(() => {
+                            modal.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 400);
+                    }
+                }
+            });
+
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.classList.remove('show');
+                    event.target.classList.remove('mobile-active');
+                    setTimeout(() => {
+                        event.target.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 400);
+                }
+            });
+        });
+
+        // Prevent zoom on double tap (iOS Safari fix)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, passiveOptions);
+
+        // Enhanced touch feedback for interactive elements
+        function addTouchFeedback() {
+            const touchElements = document.querySelectorAll('.stat-card, .market-visual, .feature-item, .problem-card, .solution-card');
+            
+            touchElements.forEach(element => {
+                // Add touch start feedback
+                element.addEventListener('touchstart', function(e) {
+                    // Determine the lift amount based on element type
+                    const isStatCard = this.classList.contains('stat-card') || this.classList.contains('market-visual');
+                    const liftAmount = isStatCard ? '-5px' : '-3px';
+                    const scaleAmount = isStatCard ? '1.02' : '1.01';
+                    
+                    this.style.transform = `translateY(${liftAmount}) scale(${scaleAmount})`;
+                    this.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease';
+                    this.style.opacity = '0.7';
+                    
+                    // Enhanced glow effect
+                    if (isStatCard) {
+                        this.style.boxShadow = '0 0 25px rgba(100, 181, 246, 0.6), 0 10px 30px rgba(100, 181, 246, 0.3)';
+                    } else {
+                        this.style.boxShadow = '0 0 20px rgba(100, 181, 246, 0.4), 0 8px 25px rgba(100, 181, 246, 0.2)';
+                    }
+                }, passiveOptions);
+                
+                // Remove feedback on touch end
+                element.addEventListener('touchend', function(e) {
+                    this.style.transform = '';
+                    this.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease';
+                    this.style.opacity = '';
+                    this.style.boxShadow = '';
+                }, passiveOptions);
+                
+                // Clean up on touch cancel
+                element.addEventListener('touchcancel', function(e) {
+                    this.style.transform = '';
+                    this.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease';
+                    this.style.opacity = '';
+                    this.style.boxShadow = '';
+                }, passiveOptions);
+                
+                // Add click handler for better compatibility
+                element.addEventListener('click', function(e) {
+                    // Ensure the onclick attribute works
+                    const onclickAttr = this.getAttribute('onclick');
+                    if (onclickAttr && onclickAttr.includes('openModal')) {
+                        const modalId = onclickAttr.match(/openModal\('([^']+)'\)/);
+                        if (modalId && modalId[1]) {
+                            openModal(modalId[1]);
+                        }
+                    }
+                });
+            });
+        }
+
+        // Initialize all mobile optimizations when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            addTouchFeedback();
+        });
+    </script>
+</body>
+</html>
