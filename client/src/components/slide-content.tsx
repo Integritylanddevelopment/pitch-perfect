@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { usePitchDeck } from "@/hooks/use-pitch-deck";
 import { SlideQASection } from "@/components/slide-qa-section";
+import { TileDetailModal } from "@/components/tile-detail-modal";
 import { getTemplateSlides } from "@/data/deck-templates";
+import { getTileDetail } from "@/data/tile-details";
 
 interface SlideContentType {
   title: string;
@@ -156,6 +159,7 @@ const slideContents: Record<number, SlideContentType> = {
 
 export function SlideContent() {
   const { currentSlide, session } = usePitchDeck();
+  const [selectedTile, setSelectedTile] = useState<string | null>(null);
   const content = slideContents[currentSlide as keyof typeof slideContents];
   
   // Get current slide title from template
@@ -200,16 +204,33 @@ export function SlideContent() {
 
           {/* Key Statistics */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            {content.statistics.map((stat, index) => (
-              <div key={index} className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-                <div className={`text-3xl font-bold ${stat.color} mb-2`} data-testid={`statistic-value-${index}`}>
-                  {stat.value}
+            {content.statistics.map((stat, index) => {
+              const tileId = currentSlide === 1 ? 'ai-adoption-stats' : 
+                           currentSlide === 2 ? 'efficiency-gains' :
+                           currentSlide === 3 ? 'market-opportunity' :
+                           currentSlide === 6 ? 'revenue-projections' : null;
+              
+              return (
+                <div 
+                  key={index} 
+                  className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-pointer group"
+                  onClick={() => tileId && setSelectedTile(tileId)}
+                  data-testid={`statistic-tile-${index}`}
+                >
+                  <div className={`text-3xl font-bold ${stat.color} mb-2 group-hover:scale-110 transition-transform duration-300`} data-testid={`statistic-value-${index}`}>
+                    {stat.value}
+                  </div>
+                  <div className="text-gray-600 mb-2" data-testid={`statistic-label-${index}`}>
+                    {stat.label}
+                  </div>
+                  {tileId && (
+                    <div className="text-xs text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <i className="fas fa-click mr-1"></i>Click for details
+                    </div>
+                  )}
                 </div>
-                <div className="text-gray-600" data-testid={`statistic-label-${index}`}>
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Content-specific sections */}
@@ -377,6 +398,39 @@ export function SlideContent() {
           />
         </div>
       </div>
+
+      {/* Tile Detail Modal */}
+      {selectedTile && (
+        <TileDetailModal
+          isOpen={!!selectedTile}
+          onClose={() => setSelectedTile(null)}
+          title={
+            selectedTile === 'ai-adoption-stats' ? 'AI Adoption Gap Analysis' :
+            selectedTile === 'efficiency-gains' ? 'Operational Efficiency Metrics' :
+            selectedTile === 'market-opportunity' ? 'Market Opportunity Analysis' :
+            selectedTile === 'revenue-projections' ? 'Financial Growth Projections' : ''
+          }
+          subtitle={
+            selectedTile === 'ai-adoption-stats' ? '85% of SMBs Lack AI Implementation' :
+            selectedTile === 'efficiency-gains' ? '40% Average Productivity Improvement' :
+            selectedTile === 'market-opportunity' ? '$2.5B Total Addressable Market' :
+            selectedTile === 'revenue-projections' ? '$50M ARR by Year 5 Target' : ''
+          }
+          content={getTileDetail(selectedTile) || { overview: '', keyPoints: [], details: [] }}
+          color={
+            selectedTile === 'ai-adoption-stats' ? 'from-red-500 to-orange-500' :
+            selectedTile === 'efficiency-gains' ? 'from-yellow-500 to-orange-500' :
+            selectedTile === 'market-opportunity' ? 'from-green-500 to-blue-500' :
+            selectedTile === 'revenue-projections' ? 'from-green-500 to-blue-500' : 'from-blue-600 to-purple-600'
+          }
+          icon={
+            selectedTile === 'ai-adoption-stats' ? 'exclamation-triangle' :
+            selectedTile === 'efficiency-gains' ? 'lightbulb' :
+            selectedTile === 'market-opportunity' ? 'chart-line' :
+            selectedTile === 'revenue-projections' ? 'chart-bar' : 'info-circle'
+          }
+        />
+      )}
     </div>
   );
 }

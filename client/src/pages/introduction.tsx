@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { usePitchDeck } from "@/hooks/use-pitch-deck";
+import { TileDetailModal } from "@/components/tile-detail-modal";
+import { getTileDetail } from "@/data/tile-details";
 
 interface IntroductionPageProps {
   onContinue: () => void;
@@ -11,6 +13,7 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [hasReadDisclaimer, setHasReadDisclaimer] = useState(false);
   const [attemptedToContinue, setAttemptedToContinue] = useState(false);
+  const [selectedTile, setSelectedTile] = useState<string | null>(null);
   const { createSession } = usePitchDeck();
 
   useEffect(() => {
@@ -66,7 +69,10 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
         {/* Visual Investment Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-6xl w-full">
           {/* Market Opportunity */}
-          <Card className="p-8 bg-white bg-opacity-90 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+          <Card 
+            className="p-8 bg-white bg-opacity-90 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer"
+            onClick={() => setSelectedTile('market-size')}
+          >
             <div className="text-center">
               <div className="w-16 h-16 mx-auto bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                 <i className="fas fa-chart-line text-2xl text-white"></i>
@@ -74,11 +80,17 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
               <h3 className="text-xl font-bold text-gray-800 mb-2">Market Size</h3>
               <p className="text-3xl font-bold text-green-600 mb-2">$2.8T</p>
               <p className="text-sm text-gray-600">Global AI automation market by 2030</p>
+              <div className="mt-3 text-xs text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <i className="fas fa-click mr-1"></i>Click for detailed analysis
+              </div>
             </div>
           </Card>
 
           {/* Growth Potential */}
-          <Card className="p-8 bg-white bg-opacity-90 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+          <Card 
+            className="p-8 bg-white bg-opacity-90 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer"
+            onClick={() => setSelectedTile('growth-rate')}
+          >
             <div className="text-center">
               <div className="w-16 h-16 mx-auto bg-gradient-to-r from-blue-500 to-cyan-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                 <i className="fas fa-rocket text-2xl text-white"></i>
@@ -86,11 +98,17 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
               <h3 className="text-xl font-bold text-gray-800 mb-2">Growth Rate</h3>
               <p className="text-3xl font-bold text-blue-600 mb-2">150%</p>
               <p className="text-sm text-gray-600">Year-over-year revenue growth</p>
+              <div className="mt-3 text-xs text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <i className="fas fa-click mr-1"></i>Click for detailed analysis
+              </div>
             </div>
           </Card>
 
           {/* Investment Return */}
-          <Card className="p-8 bg-white bg-opacity-90 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+          <Card 
+            className="p-8 bg-white bg-opacity-90 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer"
+            onClick={() => setSelectedTile('target-roi')}
+          >
             <div className="text-center">
               <div className="w-16 h-16 mx-auto bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                 <i className="fas fa-coins text-2xl text-white"></i>
@@ -98,6 +116,9 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
               <h3 className="text-xl font-bold text-gray-800 mb-2">Target ROI</h3>
               <p className="text-3xl font-bold text-purple-600 mb-2">10-15x</p>
               <p className="text-sm text-gray-600">Projected return on investment</p>
+              <div className="mt-3 text-xs text-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <i className="fas fa-click mr-1"></i>Click for detailed analysis
+              </div>
             </div>
           </Card>
         </div>
@@ -193,6 +214,35 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Tile Detail Modal */}
+      {selectedTile && (
+        <TileDetailModal
+          isOpen={!!selectedTile}
+          onClose={() => setSelectedTile(null)}
+          title={
+            selectedTile === 'market-size' ? 'Global AI Market Analysis' :
+            selectedTile === 'growth-rate' ? 'Revenue Growth Trajectory' :
+            selectedTile === 'target-roi' ? 'Investment Return Projections' : ''
+          }
+          subtitle={
+            selectedTile === 'market-size' ? '$2.8T Market Opportunity by 2030' :
+            selectedTile === 'growth-rate' ? '150% Year-over-Year Growth' :
+            selectedTile === 'target-roi' ? '10-15x Return Target' : ''
+          }
+          content={getTileDetail(selectedTile) || { overview: '', keyPoints: [], details: [] }}
+          color={
+            selectedTile === 'market-size' ? 'from-green-500 to-emerald-600' :
+            selectedTile === 'growth-rate' ? 'from-blue-500 to-cyan-600' :
+            selectedTile === 'target-roi' ? 'from-purple-500 to-pink-600' : 'from-blue-600 to-purple-600'
+          }
+          icon={
+            selectedTile === 'market-size' ? 'chart-line' :
+            selectedTile === 'growth-rate' ? 'rocket' :
+            selectedTile === 'target-roi' ? 'coins' : 'info-circle'
+          }
+        />
       )}
 
       <style dangerouslySetInnerHTML={{
