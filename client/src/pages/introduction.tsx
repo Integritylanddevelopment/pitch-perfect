@@ -123,40 +123,33 @@ export function IntroductionPage({ onContinue }: IntroductionPageProps) {
           </Card>
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center">
-          <Button
-            onClick={handleContinue}
-            className="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-700 hover:from-blue-700 hover:via-purple-700 hover:to-indigo-800 text-white px-12 py-4 text-xl font-semibold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105"
-            data-testid="button-continue-to-presentation"
-          >
-            <i className="fas fa-play mr-3"></i>
-            View Investment Presentation
-          </Button>
-          
-          {attemptedToContinue && !hasReadDisclaimer && (
-            <div className="mt-4 p-4 bg-red-100 border border-red-300 rounded-lg text-red-700">
-              <i className="fas fa-exclamation-triangle mr-2"></i>
-              You must read the investment disclaimer before continuing.
-            </div>
-          )}
-        </div>
+        {/* Call to Action - Only show after disclaimer is read */}
+        {hasReadDisclaimer && (
+          <div className="text-center">
+            <Button
+              onClick={handleContinue}
+              className="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-700 hover:from-blue-700 hover:via-purple-700 hover:to-indigo-800 text-white px-12 py-4 text-xl font-semibold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105"
+              data-testid="button-continue-to-presentation"
+            >
+              <i className="fas fa-play mr-3"></i>
+              View Investment Presentation
+            </Button>
+          </div>
+        )}
 
-        {/* Disclaimer Button */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-          <button
-            onClick={() => setShowDisclaimer(true)}
-            className={`px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-              hasReadDisclaimer 
-                ? 'bg-green-100 text-green-700 border border-green-300' 
-                : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-            }`}
-            data-testid="button-disclaimer"
-          >
-            <i className={`fas ${hasReadDisclaimer ? 'fa-check-circle' : 'fa-info-circle'} mr-2`}></i>
-            {hasReadDisclaimer ? 'Disclaimer Read' : 'Investment Disclaimer'}
-          </button>
-        </div>
+        {/* Disclaimer Button - Only show when disclaimer hasn't been read */}
+        {!hasReadDisclaimer && (
+          <div className="text-center">
+            <button
+              onClick={() => setShowDisclaimer(true)}
+              className="px-8 py-3 bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white rounded-xl text-lg font-semibold shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105"
+              data-testid="button-disclaimer"
+            >
+              <i className="fas fa-info-circle mr-3"></i>
+              Read Investment Disclaimer
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Disclaimer Modal */}
